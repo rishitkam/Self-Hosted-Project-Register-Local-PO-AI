@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}{{ _('Order') }}, {{ p.project_no }}{% endblock %}
+{% block main %}
+<section class="medium"><p class="pno"><a href="/projects/{{ p.project_no }}">{{ p.project_no }}</a> {{ p.title }}</p>
+<h1>{{ _('Add purchase order') }}</h1>
+<p class="hint">{{ _('For an order without a PDF. If you have the PDF, upload it under') }} <a href="/po">{{ _('Purchase orders') }}</a> {{ _('and save it to this project.') }}</p>
+<form method="post" class="card grid">{{ ui.token(csrf) }}<div class="wide">{{ ui.error(errors, 'form') }}</div>
+  {{ ui.field(errors, 'po_number', 'PO number', values['po_number'], required=true, attrs='maxlength="100"') }}
+  {{ ui.field(errors, 'po_date', 'PO date', values['po_date'], 'date') }}
+  {{ ui.field(errors, 'value', 'Net value, in €', values['value'], required=true, hint='For example 12.000,00', attrs='inputmode="decimal"') }}
+  <label class="check wide"><input type="checkbox" name="add_value" value="1"{{ ' checked' if values['add_value'] }}> {{ _('Add the value of this order to the contract value, which is now {}').format(p.contract_cents|eur) }}</label>
+  <p class="hint wide">{{ _('Tick this for a new call-off or an amendment. Leave it empty if the contract value already includes this order.') }}</p>
+  <div class="wide actions"><button class="primary">{{ _('Save order') }}</button><a href="/projects/{{ p.project_no }}#orders">{{ _('Cancel') }}</a></div>
+</form></section>
+{% endblock %}

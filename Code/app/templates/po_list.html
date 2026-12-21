@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}{{ _('Purchase orders') }}, {{ _('Project Register') }}{% endblock %}
+{% block main %}
+<h1>{{ _('Purchase orders') }}</h1>
+<form method="post" enctype="multipart/form-data" class="card upload" data-busy="{{ _('Uploading the PDF.') }}">{{ ui.token(csrf) }}
+  <div class="field"><label for="file">{{ _('PDF from the client') }}</label><input id="file" name="file" type="file" accept="application/pdf,.pdf" required>{{ ui.error(errors, 'file') }}</div>
+  <div class="field"><label for="reader">{{ _('Read with') }}</label>{{ ui.reader_select(readers) }}</div>
+  <button class="primary">{{ _('Read PDF') }}</button>
+  <p class="hint wide">{{ _('You can keep working while a model reads the PDF. It is read on this network only. Nothing is saved to the register until you confirm the values.') }}</p>
+</form>
+<p class="count">{{ paging.total }} {{ _('purchase order' if paging.total == 1 else 'purchase orders') }}</p>
+<div class="table" tabindex="0" role="region" aria-label="{{ _('Uploaded purchase orders') }}"><table>
+  <thead><tr><th scope="col">{{ _('File') }}</th><th scope="col">{{ _('Uploaded') }}</th><th scope="col">{{ _('By') }}</th><th scope="col">{{ _('Reader') }}</th><th scope="col">{{ _('Status') }}</th><th scope="col">{{ _('Project') }}</th></tr></thead>
+  <tbody>{% for d in rows %}<tr><th scope="row"><a href="/po/{{ d.id }}">{{ d.filename }}</a></th><td class="nowrap">{{ d.created_at[:10]|day }} {{ d.created_at[11:16] }}</td><td>{{ d.uploader }}</td><td>{{ (d.reading_with.partition(':')[2] if d.reading_with else d.model) or _('Offline rules') }}</td><td>{{ ui.chip(d.state, STATES[d.state]) }}</td><td>{% if d.project_no %}<a href="/projects/{{ d.project_no }}">{{ ui.pno(d.project_no) }}</a>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="6" class="empty">{{ _('No purchase orders yet. Upload a PDF above.') }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{{ ui.pages('/po', {}, paging, 'Newer', 'Older') }}
+{% endblock %}

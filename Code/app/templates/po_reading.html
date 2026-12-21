@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block title %}{{ d.filename }}{% endblock %}
+{% block main %}
+{% if d.state == 'reading' %}
+<h1>{{ _('Reading purchase order') }}</h1>
+<p>{{ d.filename }}</p>
+<div class="card">
+  {% if seconds is not none %}<p role="status">{{ _('Reading with {}, started {} {} ago. This usually takes 15 to 40 seconds.').format(reader or _('the offline rules'), seconds, _('second' if seconds == 1 else 'seconds')) }}</p>
+  {% else %}<p role="status">{{ _('Waiting for {}.').format(reader or _('the offline rules')) }} {% if before %}{{ _('1 other order is read before this one.') if before == 1 else _('{} other orders are read before this one.').format(before) }}{% else %}{{ _('This order is next.') }}{% endif %}</p>{% endif %}
+  <p class="hint">{{ _('This page shows the result as soon as it is there. You can also close it and come back later: the order stays in the list of') }} <a href="/po">{{ _('purchase orders') }}</a>.</p>
+  <form method="post" action="/po/{{ d.id }}/cancel">{{ ui.token(csrf) }}<button>{{ _('Cancel reading') }}</button></form>
+</div>
+{% else %}
+<h1>{{ _('Purchase order was not read') }}</h1>
+<p>{{ d.filename }} {{ ui.chip(d.state, STATES[d.state]) }}</p>
+{% if d.notice %}<p class="flash error">{{ _(d.notice) }}</p>{% endif %}
+{% if d.state == 'failed' %}<div class="card">
+  <p>{{ _('Read the PDF again, for example with another reader. Or reject it and') }} <a href="/projects/new">{{ _('enter the project by hand') }}</a>.</p>
+  <form class="reread" method="post" action="/po/{{ d.id }}/reread">{{ ui.token(csrf) }}<label for="reader">{{ _('Read again with') }}</label>{{ ui.reader_select(readers) }}<button class="primary">{{ _('Read again') }}</button></form>
+  <form method="post" action="/po/{{ d.id }}/reject" data-confirm="{{ _('Reject this purchase order? Nothing will be saved to the register.') }}">{{ ui.token(csrf) }}<button class="link danger">{{ _('Reject') }}</button></form>
+</div>{% endif %}
+{% endif %}
+<p><a href="/po/{{ d.id }}/file.pdf">{{ _('Download PDF') }}</a></p>
+{% endblock %}

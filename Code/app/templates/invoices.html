@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block title %}{{ _('Invoices') }}, {{ _('Project Register') }}{% endblock %}
+{% block main %}
+<h1>{{ _('Invoices') }}</h1>
+<nav class="tabs" aria-label="{{ _('Filter by status') }}"><a href="/invoices"{% if not state %} aria-current="page"{% endif %}>{{ _('All') }} {{ counts.values()|sum }}</a>{% for k, v in PAYMENT_STATUSES.items() %}<a href="/invoices?state={{ k }}"{% if state == k %} aria-current="page"{% endif %}>{{ _(v) }} {{ counts[k] }}</a>{% endfor %}</nav>
+<div class="table tall" tabindex="0" role="region" aria-label="{{ _('Invoices') }}"><table>
+  <thead><tr><th scope="col">{{ _('Project') }}</th><th scope="col">{{ _('Payment') }}</th><th scope="col">{{ _('Client') }}</th><th scope="col">{{ _('Invoice') }}</th><th scope="col">{{ _('Due or planned') }}</th><th scope="col">{{ _('Status') }}</th><th scope="col" class="num">{{ _('Amount, net') }}</th><th scope="col" class="num">{{ _('Outstanding') }}</th><th scope="col"><span class="visually-hidden">{{ _('Actions') }}</span></th></tr></thead>
+  <tbody>{% for y in rows %}
+    <tr><th scope="row"><a href="/projects/{{ y.project_no }}#payments">{{ ui.pno(y.project_no) }}</a></th><td>{{ y.description }}</td><td>{{ y.client }}</td><td class="nowrap">{{ y.invoice_no or '' }}</td><td>{{ (y.due_date or y.planned_date)|day }}</td>
+    <td>{{ ui.payment_state(y, PAYMENT_STATUSES[y.state]) }}</td><td class="num">{{ y.amount_cents|eur }}</td><td class="num">{{ ui.outstanding(y) }}</td>
+    <td class="num">{{ ui.pay_actions(y, csrf, today, user.role == 'admin', {'back': 'invoices', 'state': state, 'page': paging.page}) }}</td></tr>
+  {% else %}<tr><td colspan="9" class="empty">{{ _('Nothing here.') }}</td></tr>{% endfor %}</tbody>
+  {% if rows %}<tfoot><tr><th scope="row" colspan="6">{{ _('Total of all {} payments').format(paging.total) if paging.pages > 1 else _('Total') }}</th><td class="num">{{ total|eur }}</td><td class="num">{{ outstanding|eur }}</td><td></td></tr></tfoot>{% endif %}
+</table></div>
+{{ ui.pages('/invoices', {'state': state}, paging) }}
+{% endblock %}

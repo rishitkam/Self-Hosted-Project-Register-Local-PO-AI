@@ -1,0 +1,45 @@
+{% extends 'base.html' %}{% block title %}{{ _('Overview') }}, {{ _('Project Register') }}{% endblock %}
+{% block main %}
+<div class="head"><h1>{{ _('All projects' if user.role == 'admin' else 'My projects') }}</h1>
+  <div class="actions"><a class="button" href="/export.xlsx">{{ _('Export to Excel') }}</a><a class="button primary" href="/projects/new">{{ _('New project') }}</a></div></div>
+
+<dl class="figures">
+  <div class="{{ 'alert' if by_state.overdue }}"><dt>{{ _('Overdue') }}</dt><dd>{{ total.overdue|eur }}</dd><dd class="sub"><a href="/invoices?state=overdue">{{ by_state.overdue|length }} {{ _('invoice' if by_state.overdue|length == 1 else 'invoices') }}</a></dd></div>
+  <div><dt>{{ _('Open, not yet due') }}</dt><dd>{{ total.open|eur }}</dd><dd class="sub"><a href="/invoices?state=open">{{ by_state.open|length }} {{ _('invoice' if by_state.open|length == 1 else 'invoices') }}</a></dd></div>
+  <div><dt>{{ _('Ready to invoice') }}</dt><dd>{{ total.to_invoice|eur }}</dd><dd class="sub"><a href="/invoices?state=to_invoice">{{ by_state.to_invoice|length }} {{ _('payment' if by_state.to_invoice|length == 1 else 'payments') }}</a></dd></div>
+  <div><dt>{{ _('Active contracts, net') }}</dt><dd>{{ volume|eur }}</dd><dd class="sub"><a href="/projects?status=active">{{ active }} {{ _('project' if active == 1 else 'projects') }}</a></dd></div>
+</dl>
+
+{% if drafts %}<p class="notice"><a href="/po">{{ drafts }} {{ _('purchase order' if drafts == 1 else 'purchase orders') }}</a> {{ _('waiting to be checked and confirmed.') }}</p>{% endif %}
+
+<div class="columns">
+<section>
+  <h2>{{ _('Overdue invoices') }}</h2>
+  {% if by_state.overdue %}
+  <div class="table" tabindex="0" role="region" aria-label="{{ _('Overdue invoices') }}"><table>
+    <thead><tr><th scope="col">{{ _('Project') }}</th><th scope="col">{{ _('Client') }}</th><th scope="col">{{ _('Invoice') }}</th><th scope="col">{{ _('Due') }}</th><th scope="col" class="num">{{ _('Late') }}</th><th scope="col" class="num">{{ _('Outstanding') }}</th></tr></thead>
+    <tbody>{% for p in by_state.overdue[:8] %}
+      <tr><th scope="row"><a href="/projects/{{ p.project_no }}#payments">{{ ui.pno(p.project_no) }}</a></th><td>{{ p.client }}</td><td class="nowrap">{{ p.invoice_no }}</td><td>{{ p.due_date|day }}</td><td class="num late">{{ p.days_overdue }} {{ _('day' if p.days_overdue == 1 else 'days') }}</td><td class="num">{{ p.outstanding_cents|eur }}</td></tr>
+    {% endfor %}</tbody></table></div>
+  {% else %}<p class="empty">{{ _('No invoice is overdue.') }}</p>{% endif %}
+
+  <h2>{{ _('Ready to invoice') }}</h2>
+  {% if by_state.to_invoice %}
+  <div class="table" tabindex="0" role="region" aria-label="{{ _('Ready to invoice') }}"><table>
+    <thead><tr><th scope="col">{{ _('Project') }}</th><th scope="col">{{ _('Client') }}</th><th scope="col">{{ _('Payment') }}</th><th scope="col">{{ _('Planned for') }}</th><th scope="col" class="num">{{ _('Amount') }}</th></tr></thead>
+    <tbody>{% for p in by_state.to_invoice[:8] %}
+      <tr><th scope="row"><a href="/payments/{{ p.id }}">{{ ui.pno(p.project_no) }}</a></th><td>{{ p.client }}</td><td>{{ p.description }}</td><td>{{ p.planned_date|day }}</td><td class="num">{{ p.amount_cents|eur }}</td></tr>
+    {% endfor %}</tbody></table></div>
+  {% else %}<p class="empty">{{ _('No planned payment is waiting for its invoice.') }}</p>{% endif %}
+</section>
+<section class="card">
+  <h2>{{ _('Budget by year') }}</h2>
+  {% for y in years %}
+  <div class="bar"><h3>{{ y.year }}</h3>
+    <p>{{ _('Planned') }} <span>{{ y.planned|eur }}</span></p><svg class="track planned" aria-hidden="true"><rect width="{{ (100 * y.planned / peak)|round(1) }}%" height="100%"/></svg>
+    {% if y.actual %}<p>{{ _('Actual') }} <span>{{ y.actual|eur }}</span></p><svg class="track actual" aria-hidden="true"><rect width="{{ (100 * y.actual / peak)|round(1) }}%" height="100%"/></svg>{% endif %}
+  </div>
+  {% else %}<p class="empty">{{ _('No budgets yet.') }}</p>{% endfor %}
+</section>
+</div>
+{% endblock %}

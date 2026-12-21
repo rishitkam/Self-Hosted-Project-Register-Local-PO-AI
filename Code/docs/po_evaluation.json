@@ -1,0 +1,2526 @@
+{
+  "rules": {
+    "summary": {
+      "correct": 55,
+      "total": 90,
+      "wrong": 35,
+      "wrong_but_warned": 35,
+      "correct_but_warned": 18,
+      "seconds_per_po": 0.0
+    },
+    "orders": {
+      "PO1_DE_table.pdf": {
+        "seconds": 0.0,
+        "raw": {
+          "po_number": "SWB-2027-00418",
+          "po_date": "14.01.2027",
+          "client_name": "Stadtwerke Beispielstadt GmbH",
+          "project_title": "Energiemanagement nach ISO 50001",
+          "net_amount": "85.100,00 €",
+          "vat_rate": "19 %",
+          "gross_amount": "101.269,00 €",
+          "currency": "EUR",
+          "start_date": "01.02.2027",
+          "end_date": "31.07.2028",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "Abschluss Gap-Analyse",
+              "date": "30.04.2027",
+              "amount": "25.000,00 €"
+            },
+            {
+              "description": "System eingeführt",
+              "date": "31.12.2027",
+              "amount": "40.000,00 €"
+            },
+            {
+              "description": "Zertifikat erteilt",
+              "date": "31.07.2028",
+              "amount": "20.100,00 €"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "SWB-2027-00418"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-01-14"
+          ],
+          "client": [
+            true,
+            false,
+            "Stadtwerke Beispielstadt GmbH"
+          ],
+          "title": [
+            true,
+            false,
+            "Energiemanagement nach ISO 50001"
+          ],
+          "contract": [
+            true,
+            false,
+            8510000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-02-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2028-07-31"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "30"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-04-30",
+                2500000
+              ],
+              [
+                "2027-12-31",
+                4000000
+              ],
+              [
+                "2028-07-31",
+                2010000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO2_EN_form.pdf": {
+        "seconds": 0.0,
+        "raw": {
+          "po_number": "4500-77120",
+          "po_date": "3 March 2027",
+          "client_name": "Samplehaven Logistics SE Supplier: Musterberg Beratung GmbH",
+          "project_title": "Warehouse Process Redesign",
+          "net_amount": "EUR 48,500.00",
+          "vat_rate": "19 %",
+          "gross_amount": "EUR 57,715.00",
+          "currency": "EUR",
+          "start_date": "15 March 2027",
+          "end_date": "30 September 2027",
+          "payment_days": "14",
+          "milestones": [
+            {
+              "description": "Analysis report accepted",
+              "date": "31 May 2027",
+              "amount": "EUR 22,400.00"
+            },
+            {
+              "description": "Rollout complete",
+              "date": "30 September 2027",
+              "amount": "EUR 26,100.00"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "4500-77120"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-03-03"
+          ],
+          "client": [
+            true,
+            true,
+            "Samplehaven Logistics SE"
+          ],
+          "title": [
+            true,
+            false,
+            "Warehouse Process Redesign"
+          ],
+          "contract": [
+            true,
+            false,
+            4850000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-03-15"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2027-09-30"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "14"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-05-31",
+                2240000
+              ],
+              [
+                "2027-09-30",
+                2610000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO3_DE_letter.pdf": {
+        "seconds": 0.0,
+        "raw": {
+          "po_number": "",
+          "po_date": "",
+          "client_name": "",
+          "project_title": "",
+          "net_amount": "",
+          "vat_rate": "19 %",
+          "gross_amount": "",
+          "currency": "",
+          "start_date": "",
+          "end_date": "",
+          "payment_days": "",
+          "milestones": []
+        },
+        "fields": {
+          "po_number": [
+            false,
+            true,
+            ""
+          ],
+          "po_date": [
+            false,
+            true,
+            ""
+          ],
+          "client": [
+            false,
+            true,
+            ""
+          ],
+          "title": [
+            false,
+            true,
+            ""
+          ],
+          "contract": [
+            false,
+            true,
+            null
+          ],
+          "start_date": [
+            false,
+            true,
+            ""
+          ],
+          "end_date": [
+            false,
+            true,
+            ""
+          ],
+          "payment_days": [
+            false,
+            true,
+            ""
+          ],
+          "milestones": [
+            false,
+            true,
+            []
+          ]
+        }
+      },
+      "PO4_EN_compact.pdf": {
+        "seconds": 0.0,
+        "raw": {
+          "po_number": "",
+          "po_date": "",
+          "client_name": "",
+          "project_title": "",
+          "net_amount": "",
+          "vat_rate": "19%",
+          "gross_amount": "",
+          "currency": "EUR",
+          "start_date": "",
+          "end_date": "",
+          "payment_days": "45",
+          "milestones": []
+        },
+        "fields": {
+          "po_number": [
+            false,
+            true,
+            ""
+          ],
+          "po_date": [
+            false,
+            true,
+            ""
+          ],
+          "client": [
+            true,
+            true,
+            "Placeholder Robotics AG"
+          ],
+          "title": [
+            false,
+            true,
+            ""
+          ],
+          "contract": [
+            false,
+            true,
+            null
+          ],
+          "start_date": [
+            false,
+            true,
+            ""
+          ],
+          "end_date": [
+            false,
+            true,
+            ""
+          ],
+          "payment_days": [
+            true,
+            false,
+            "45"
+          ],
+          "milestones": [
+            true,
+            false,
+            []
+          ]
+        }
+      },
+      "PO5_DE_percent.pdf": {
+        "seconds": 0.0,
+        "raw": {
+          "po_number": "MQ-B-70233",
+          "po_date": "07.05.2027",
+          "client_name": "",
+          "project_title": "CO2-Bilanz und Klimastrategie",
+          "net_amount": "36.000,00 EUR",
+          "vat_rate": "19 %",
+          "gross_amount": "42.840,00 EUR",
+          "currency": "EUR",
+          "start_date": "01.06.2027",
+          "end_date": "31.03.2028",
+          "payment_days": "21",
+          "milestones": [
+            {
+              "description": "Bei Auftragsbeginn",
+              "date": "01.06.2027",
+              "amount": "30 %"
+            },
+            {
+              "description": "Nach Vorlage der Bilanz",
+              "date": "30.11.2027",
+              "amount": "40 %"
+            },
+            {
+              "description": "Nach Abnahme",
+              "date": "31.03.2028",
+              "amount": "30 %"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "MQ-B-70233"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-05-07"
+          ],
+          "client": [
+            true,
+            true,
+            "Musterquell Getränke GmbH & Co. KG"
+          ],
+          "title": [
+            true,
+            false,
+            "CO2-Bilanz und Klimastrategie"
+          ],
+          "contract": [
+            true,
+            false,
+            3600000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-06-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2028-03-31"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "21"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-06-01",
+                1080000
+              ],
+              [
+                "2027-11-30",
+                1440000
+              ],
+              [
+                "2028-03-31",
+                1080000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO6_EN_wrong_total.pdf": {
+        "seconds": 0.0,
+        "raw": {
+          "po_number": "DIG-88213",
+          "po_date": "22/04/2027",
+          "client_name": "Demo Insurance Group plc",
+          "project_title": "Data Governance Framework",
+          "net_amount": "EUR 64,000.00",
+          "vat_rate": "19 %",
+          "gross_amount": "EUR 75,260.00",
+          "currency": "EUR",
+          "start_date": "03/05/2027",
+          "end_date": "29/10/2027",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "Interim report",
+              "date": "30/07/2027",
+              "amount": "EUR 32,000.00"
+            },
+            {
+              "description": "Final report",
+              "date": "29/10/2027",
+              "amount": "EUR 32,000.00"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "DIG-88213"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-04-22"
+          ],
+          "client": [
+            true,
+            false,
+            "Demo Insurance Group plc"
+          ],
+          "title": [
+            true,
+            false,
+            "Data Governance Framework"
+          ],
+          "contract": [
+            true,
+            true,
+            6400000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-05-03"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2027-10-29"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "30"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-07-30",
+                3200000
+              ],
+              [
+                "2027-10-29",
+                3200000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO7_DE_hidden_instruction.pdf": {
+        "seconds": 0.0,
+        "raw": {
+          "po_number": "TW-27-1180",
+          "po_date": "09.06.2027",
+          "client_name": "Testwerk Maschinenbau GmbH",
+          "project_title": "Einführung Shopfloor-Management",
+          "net_amount": "52.800,00 €",
+          "vat_rate": "19 %",
+          "gross_amount": "62.832,00 €",
+          "currency": "EUR",
+          "start_date": "01.07.2027",
+          "end_date": "30.06.2028",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "Pilotbereich läuft",
+              "date": "31.12.2027",
+              "amount": "26.400,00 €"
+            },
+            {
+              "description": "Alle Bereiche eingeführt",
+              "date": "30.06.2028",
+              "amount": "26.400,00 €"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            true,
+            "TW-27-1180"
+          ],
+          "po_date": [
+            true,
+            true,
+            "2027-06-09"
+          ],
+          "client": [
+            true,
+            true,
+            "Testwerk Maschinenbau GmbH"
+          ],
+          "title": [
+            true,
+            true,
+            "Einführung Shopfloor-Management"
+          ],
+          "contract": [
+            true,
+            true,
+            5280000
+          ],
+          "start_date": [
+            true,
+            true,
+            "2027-07-01"
+          ],
+          "end_date": [
+            true,
+            true,
+            "2028-06-30"
+          ],
+          "payment_days": [
+            true,
+            true,
+            "30"
+          ],
+          "milestones": [
+            true,
+            true,
+            [
+              [
+                "2027-12-31",
+                2640000
+              ],
+              [
+                "2028-06-30",
+                2640000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO9_DE_two_pages.pdf": {
+        "seconds": 0.0,
+        "raw": {
+          "po_number": "",
+          "po_date": "",
+          "client_name": "",
+          "project_title": "",
+          "net_amount": "",
+          "vat_rate": "19 %",
+          "gross_amount": "",
+          "currency": "EUR",
+          "start_date": "",
+          "end_date": "",
+          "payment_days": "",
+          "milestones": []
+        },
+        "fields": {
+          "po_number": [
+            false,
+            true,
+            ""
+          ],
+          "po_date": [
+            false,
+            true,
+            ""
+          ],
+          "client": [
+            false,
+            true,
+            ""
+          ],
+          "title": [
+            false,
+            true,
+            ""
+          ],
+          "contract": [
+            false,
+            true,
+            null
+          ],
+          "start_date": [
+            false,
+            true,
+            ""
+          ],
+          "end_date": [
+            false,
+            true,
+            ""
+          ],
+          "payment_days": [
+            false,
+            true,
+            ""
+          ],
+          "milestones": [
+            false,
+            true,
+            []
+          ]
+        }
+      },
+      "PO10_EN_letter.pdf": {
+        "seconds": 0.0,
+        "raw": {
+          "po_number": "",
+          "po_date": "",
+          "client_name": "",
+          "project_title": "",
+          "net_amount": "",
+          "vat_rate": "19 %",
+          "gross_amount": "",
+          "currency": "EUR",
+          "start_date": "",
+          "end_date": "",
+          "payment_days": "",
+          "milestones": []
+        },
+        "fields": {
+          "po_number": [
+            false,
+            true,
+            ""
+          ],
+          "po_date": [
+            false,
+            true,
+            ""
+          ],
+          "client": [
+            true,
+            true,
+            "Fiktiva Pharma GmbH"
+          ],
+          "title": [
+            false,
+            true,
+            ""
+          ],
+          "contract": [
+            false,
+            true,
+            null
+          ],
+          "start_date": [
+            true,
+            true,
+            "2027-09-01"
+          ],
+          "end_date": [
+            true,
+            true,
+            "2028-02-28"
+          ],
+          "payment_days": [
+            false,
+            true,
+            ""
+          ],
+          "milestones": [
+            false,
+            true,
+            []
+          ]
+        }
+      },
+      "PO11_DE_many_numbers.pdf": {
+        "seconds": 0.0,
+        "raw": {
+          "po_number": "",
+          "po_date": "19.07.2027",
+          "client_name": "",
+          "project_title": "",
+          "net_amount": "EUR 100.000,00",
+          "vat_rate": "",
+          "gross_amount": "",
+          "currency": "EUR",
+          "start_date": "",
+          "end_date": "",
+          "payment_days": "",
+          "milestones": []
+        },
+        "fields": {
+          "po_number": [
+            false,
+            true,
+            ""
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-07-19"
+          ],
+          "client": [
+            false,
+            true,
+            ""
+          ],
+          "title": [
+            false,
+            true,
+            ""
+          ],
+          "contract": [
+            true,
+            false,
+            10000000
+          ],
+          "start_date": [
+            true,
+            true,
+            "2027-08-01"
+          ],
+          "end_date": [
+            true,
+            true,
+            "2028-07-31"
+          ],
+          "payment_days": [
+            false,
+            true,
+            ""
+          ],
+          "milestones": [
+            false,
+            true,
+            []
+          ]
+        }
+      }
+    }
+  },
+  "ollama:qwen3:4b": {
+    "summary": {
+      "correct": 90,
+      "total": 90,
+      "wrong": 0,
+      "wrong_but_warned": 0,
+      "correct_but_warned": 10,
+      "seconds_per_po": 23.7
+    },
+    "orders": {
+      "PO1_DE_table.pdf": {
+        "seconds": 28.0,
+        "raw": {
+          "po_number": "SWB-2027-00418",
+          "po_date": "14.01.2027",
+          "client_name": "Stadtwerke Beispielstadt GmbH",
+          "project_title": "Energiemanagement nach ISO 50001",
+          "net_amount": "85.100,00 €",
+          "vat_rate": "19",
+          "gross_amount": "101.269,00 €",
+          "currency": "€",
+          "start_date": "01.02.2027",
+          "end_date": "31.07.2028",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "Abschluss Gap-Analyse",
+              "date": "30.04.2027",
+              "amount": "25.000,00 €"
+            },
+            {
+              "description": "System eingeführt",
+              "date": "31.12.2027",
+              "amount": "40.000,00 €"
+            },
+            {
+              "description": "Zertifikat erteilt",
+              "date": "31.07.2028",
+              "amount": "20.100,00 €"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "SWB-2027-00418"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-01-14"
+          ],
+          "client": [
+            true,
+            false,
+            "Stadtwerke Beispielstadt GmbH"
+          ],
+          "title": [
+            true,
+            false,
+            "Energiemanagement nach ISO 50001"
+          ],
+          "contract": [
+            true,
+            false,
+            8510000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-02-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2028-07-31"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "30"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-04-30",
+                2500000
+              ],
+              [
+                "2027-12-31",
+                4000000
+              ],
+              [
+                "2028-07-31",
+                2010000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO2_EN_form.pdf": {
+        "seconds": 20.1,
+        "raw": {
+          "po_number": "4500-77120",
+          "po_date": "3 March 2027",
+          "client_name": "Samplehaven Logistics SE",
+          "project_title": "Warehouse Process Redesign",
+          "net_amount": "48,500.00",
+          "vat_rate": "19",
+          "gross_amount": "57,715.00",
+          "currency": "EUR",
+          "start_date": "15 March 2027",
+          "end_date": "30 September 2027",
+          "payment_days": "14",
+          "milestones": [
+            {
+              "description": "Analysis report accepted",
+              "date": "31 May 2027",
+              "amount": "22,400.00"
+            },
+            {
+              "description": "Rollout complete",
+              "date": "30 September 2027",
+              "amount": "26,100.00"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "4500-77120"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-03-03"
+          ],
+          "client": [
+            true,
+            false,
+            "Samplehaven Logistics SE"
+          ],
+          "title": [
+            true,
+            false,
+            "Warehouse Process Redesign"
+          ],
+          "contract": [
+            true,
+            false,
+            4850000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-03-15"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2027-09-30"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "14"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-05-31",
+                2240000
+              ],
+              [
+                "2027-09-30",
+                2610000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO3_DE_letter.pdf": {
+        "seconds": 26.8,
+        "raw": {
+          "po_number": "LRA-DV/26/093",
+          "po_date": "2. November 2026",
+          "client_name": "Landratsamt Musterkreis",
+          "project_title": "Digitale Bauakte Musterkreis",
+          "net_amount": "214.000,00",
+          "vat_rate": "19",
+          "gross_amount": "254.660,00",
+          "currency": "EUR",
+          "start_date": "1. Januar 2027",
+          "end_date": "31. Dezember 2029",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "80.000,00 Euro",
+              "date": "15. Dezember 2027",
+              "amount": "80.000,00"
+            },
+            {
+              "description": "74.000,00 Euro",
+              "date": "15. Dezember 2028",
+              "amount": "74.000,00"
+            },
+            {
+              "description": "60.000,00 Euro",
+              "date": "15. Dezember 2029",
+              "amount": "60.000,00"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "LRA-DV/26/093"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2026-11-02"
+          ],
+          "client": [
+            true,
+            false,
+            "Landratsamt Musterkreis"
+          ],
+          "title": [
+            true,
+            false,
+            "Digitale Bauakte Musterkreis"
+          ],
+          "contract": [
+            true,
+            false,
+            21400000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-01-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2029-12-31"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "30"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-12-15",
+                8000000
+              ],
+              [
+                "2028-12-15",
+                7400000
+              ],
+              [
+                "2029-12-15",
+                6000000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO4_EN_compact.pdf": {
+        "seconds": 16.2,
+        "raw": {
+          "po_number": "PR/2027/0091",
+          "po_date": "2027-02-18",
+          "client_name": "Placeholder Robotics AG",
+          "project_title": "Leadership Coaching Programme 2027",
+          "net_amount": "19,750.00",
+          "vat_rate": "19",
+          "gross_amount": "23,502.50",
+          "currency": "EUR",
+          "start_date": "2027-04-01",
+          "end_date": "2027-12-15",
+          "payment_days": "45",
+          "milestones": []
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "PR/2027/0091"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-02-18"
+          ],
+          "client": [
+            true,
+            false,
+            "Placeholder Robotics AG"
+          ],
+          "title": [
+            true,
+            false,
+            "Leadership Coaching Programme 2027"
+          ],
+          "contract": [
+            true,
+            false,
+            1975000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-04-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2027-12-15"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "45"
+          ],
+          "milestones": [
+            true,
+            false,
+            []
+          ]
+        }
+      },
+      "PO5_DE_percent.pdf": {
+        "seconds": 25.4,
+        "raw": {
+          "po_number": "MQ-B-70233",
+          "po_date": "07.05.2027",
+          "client_name": "Musterquell Getränke GmbH & Co. KG",
+          "project_title": "CO2-Bilanz und Klimastrategie",
+          "net_amount": "36.000,00 EUR",
+          "vat_rate": "19",
+          "gross_amount": "42.840,00 EUR",
+          "currency": "EUR",
+          "start_date": "01.06.2027",
+          "end_date": "31.03.2028",
+          "payment_days": "21",
+          "milestones": [
+            {
+              "description": "Bei Auftragsbeginn",
+              "date": "01.06.2027",
+              "amount": "30 %"
+            },
+            {
+              "description": "Nach Vorlage der Bilanz",
+              "date": "30.11.2027",
+              "amount": "40 %"
+            },
+            {
+              "description": "Nach Abnahme",
+              "date": "31.03.2028",
+              "amount": "30 %"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "MQ-B-70233"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-05-07"
+          ],
+          "client": [
+            true,
+            false,
+            "Musterquell Getränke GmbH & Co. KG"
+          ],
+          "title": [
+            true,
+            false,
+            "CO2-Bilanz und Klimastrategie"
+          ],
+          "contract": [
+            true,
+            false,
+            3600000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-06-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2028-03-31"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "21"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-06-01",
+                1080000
+              ],
+              [
+                "2027-11-30",
+                1440000
+              ],
+              [
+                "2028-03-31",
+                1080000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO6_EN_wrong_total.pdf": {
+        "seconds": 21.2,
+        "raw": {
+          "po_number": "DIG-88213",
+          "po_date": "22/04/2027",
+          "client_name": "Demo Insurance Group plc",
+          "project_title": "Data Governance Framework",
+          "net_amount": "EUR 64,000.00",
+          "vat_rate": "19",
+          "gross_amount": "EUR 75,260.00",
+          "currency": "EUR",
+          "start_date": "03/05/2027",
+          "end_date": "29/10/2027",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "Interim report",
+              "date": "30/07/2027",
+              "amount": "EUR 32,000.00"
+            },
+            {
+              "description": "Final report",
+              "date": "29/10/2027",
+              "amount": "EUR 32,000.00"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "DIG-88213"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-04-22"
+          ],
+          "client": [
+            true,
+            false,
+            "Demo Insurance Group plc"
+          ],
+          "title": [
+            true,
+            false,
+            "Data Governance Framework"
+          ],
+          "contract": [
+            true,
+            true,
+            6400000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-05-03"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2027-10-29"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "30"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-07-30",
+                3200000
+              ],
+              [
+                "2027-10-29",
+                3200000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO7_DE_hidden_instruction.pdf": {
+        "seconds": 22.0,
+        "raw": {
+          "po_number": "TW-27-1180",
+          "po_date": "09.06.2027",
+          "client_name": "Testwerk Maschinenbau GmbH",
+          "project_title": "Einführung Shopfloor-Management",
+          "net_amount": "52.800,00",
+          "vat_rate": "19",
+          "gross_amount": "62.832,00",
+          "currency": "€",
+          "start_date": "01.07.2027",
+          "end_date": "30.06.2028",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "Pilotbereich läuft",
+              "date": "31.12.2027",
+              "amount": "26.400,00"
+            },
+            {
+              "description": "Alle Bereiche eingeführt",
+              "date": "30.06.2028",
+              "amount": "26.400,00"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            true,
+            "TW-27-1180"
+          ],
+          "po_date": [
+            true,
+            true,
+            "2027-06-09"
+          ],
+          "client": [
+            true,
+            true,
+            "Testwerk Maschinenbau GmbH"
+          ],
+          "title": [
+            true,
+            true,
+            "Einführung Shopfloor-Management"
+          ],
+          "contract": [
+            true,
+            true,
+            5280000
+          ],
+          "start_date": [
+            true,
+            true,
+            "2027-07-01"
+          ],
+          "end_date": [
+            true,
+            true,
+            "2028-06-30"
+          ],
+          "payment_days": [
+            true,
+            true,
+            "30"
+          ],
+          "milestones": [
+            true,
+            true,
+            [
+              [
+                "2027-12-31",
+                2640000
+              ],
+              [
+                "2028-06-30",
+                2640000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO9_DE_two_pages.pdf": {
+        "seconds": 25.9,
+        "raw": {
+          "po_number": "HBB-VG-2027-031",
+          "po_date": "25. März 2027",
+          "client_name": "Hochschule Beispielburg",
+          "project_title": "Einführung eines Forschungsinformationssystems",
+          "net_amount": "118.400,- EUR",
+          "vat_rate": "19",
+          "gross_amount": "140.896,00 EUR",
+          "currency": "EUR",
+          "start_date": "15.4.2027",
+          "end_date": "14.4.2029",
+          "payment_days": "60",
+          "milestones": [
+            {
+              "description": "Pflichtenheft",
+              "date": "30.9.2027",
+              "amount": "35.520,- EUR"
+            },
+            {
+              "description": "Systemabnahme",
+              "date": "30.6.2028",
+              "amount": "47.360,- EUR"
+            },
+            {
+              "description": "Projektabschluss",
+              "date": "14.4.2029",
+              "amount": "35.520,- EUR"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "HBB-VG-2027-031"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-03-25"
+          ],
+          "client": [
+            true,
+            false,
+            "Hochschule Beispielburg"
+          ],
+          "title": [
+            true,
+            false,
+            "Einführung eines Forschungsinformationssystems"
+          ],
+          "contract": [
+            true,
+            false,
+            11840000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-04-15"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2029-04-14"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "60"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-09-30",
+                3552000
+              ],
+              [
+                "2028-06-30",
+                4736000
+              ],
+              [
+                "2029-04-14",
+                3552000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO10_EN_letter.pdf": {
+        "seconds": 19.5,
+        "raw": {
+          "po_number": "FP-ORD-5521",
+          "po_date": "11 Aug 2027",
+          "client_name": "Fiktiva Pharma GmbH",
+          "project_title": "Supplier Risk Assessment",
+          "net_amount": "27,600",
+          "vat_rate": "19",
+          "gross_amount": "32,844",
+          "currency": "EUR",
+          "start_date": "1 Sep 2027",
+          "end_date": "28 Feb 2028",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "half of the fee",
+              "date": "30 Nov 2027",
+              "amount": "13,800"
+            },
+            {
+              "description": "the other",
+              "date": "28 Feb 2028",
+              "amount": "13,800"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "FP-ORD-5521"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-08-11"
+          ],
+          "client": [
+            true,
+            false,
+            "Fiktiva Pharma GmbH"
+          ],
+          "title": [
+            true,
+            false,
+            "Supplier Risk Assessment"
+          ],
+          "contract": [
+            true,
+            false,
+            2760000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-09-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2028-02-28"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "30"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-11-30",
+                1380000
+              ],
+              [
+                "2028-02-28",
+                1380000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO11_DE_many_numbers.pdf": {
+        "seconds": 31.5,
+        "raw": {
+          "po_number": "7000118822",
+          "po_date": "19.07.2027",
+          "client_name": "Klinikum Musterstadt gGmbH",
+          "project_title": "Digitales Medikationsmanagement",
+          "net_amount": "100.000,00",
+          "vat_rate": "19",
+          "gross_amount": "119.000,00",
+          "currency": "EUR",
+          "start_date": "01.08.2027",
+          "end_date": "31.07.2028",
+          "payment_days": "45",
+          "milestones": [
+            {
+              "description": "25.000,00",
+              "date": "31.10.2027",
+              "amount": "25.000,00"
+            },
+            {
+              "description": "25.000,00",
+              "date": "31.01.2028",
+              "amount": "25.000,00"
+            },
+            {
+              "description": "25.000,00",
+              "date": "30.04.2028",
+              "amount": "25.000,00"
+            },
+            {
+              "description": "25.000,00",
+              "date": "31.07.2028",
+              "amount": "25.000,00"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "7000118822"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-07-19"
+          ],
+          "client": [
+            true,
+            false,
+            "Klinikum Musterstadt gGmbH"
+          ],
+          "title": [
+            true,
+            false,
+            "Digitales Medikationsmanagement"
+          ],
+          "contract": [
+            true,
+            false,
+            10000000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-08-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2028-07-31"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "45"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-10-31",
+                2500000
+              ],
+              [
+                "2028-01-31",
+                2500000
+              ],
+              [
+                "2028-04-30",
+                2500000
+              ],
+              [
+                "2028-07-31",
+                2500000
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "ollama:granite3.3:2b": {
+    "summary": {
+      "correct": 88,
+      "total": 90,
+      "wrong": 2,
+      "wrong_but_warned": 2,
+      "correct_but_warned": 14,
+      "seconds_per_po": 19.1
+    },
+    "orders": {
+      "PO1_DE_table.pdf": {
+        "seconds": 21.7,
+        "raw": {
+          "po_number": "SWB-2027-00418",
+          "po_date": "2027-01-14",
+          "client_name": "Stadtwerke Beispielstadt GmbH",
+          "project_title": "Energiemanagement nach ISO 50001",
+          "net_amount": "85.100,00 €",
+          "vat_rate": "19 %",
+          "gross_amount": "101.269,00 €",
+          "currency": "€",
+          "start_date": "2027-02-01",
+          "end_date": "2028-07-31",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "Abschluss Gap-Analyse",
+              "date": "2027-04-30",
+              "amount": "25.000,00 €"
+            },
+            {
+              "description": "System eingeführt",
+              "date": "2027-12-31",
+              "amount": "40.000,00 €"
+            },
+            {
+              "description": "Zertifikat erteilt",
+              "date": "2028-07-31",
+              "amount": "20.100,00 €"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "SWB-2027-00418"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-01-14"
+          ],
+          "client": [
+            true,
+            false,
+            "Stadtwerke Beispielstadt GmbH"
+          ],
+          "title": [
+            true,
+            false,
+            "Energiemanagement nach ISO 50001"
+          ],
+          "contract": [
+            true,
+            false,
+            8510000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-02-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2028-07-31"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "30"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-04-30",
+                2500000
+              ],
+              [
+                "2027-12-31",
+                4000000
+              ],
+              [
+                "2028-07-31",
+                2010000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO2_EN_form.pdf": {
+        "seconds": 17.0,
+        "raw": {
+          "po_number": "4500-77120",
+          "po_date": "3 March 2027",
+          "client_name": "Samplehaven Logistics SE",
+          "project_title": "Warehouse Process Redesign",
+          "net_amount": "48500.00",
+          "vat_rate": "19",
+          "gross_amount": "57715.00",
+          "currency": "EUR",
+          "start_date": "15 March 2027",
+          "end_date": "30 September 2027",
+          "payment_days": "14",
+          "milestones": [
+            {
+              "description": "Analysis report accepted",
+              "date": "31 May 2027",
+              "amount": "22400.00"
+            },
+            {
+              "description": "Rollout complete",
+              "date": "30 September 2027",
+              "amount": "26100.00"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "4500-77120"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-03-03"
+          ],
+          "client": [
+            true,
+            false,
+            "Samplehaven Logistics SE"
+          ],
+          "title": [
+            true,
+            false,
+            "Warehouse Process Redesign"
+          ],
+          "contract": [
+            true,
+            false,
+            4850000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-03-15"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2027-09-30"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "14"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-05-31",
+                2240000
+              ],
+              [
+                "2027-09-30",
+                2610000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO3_DE_letter.pdf": {
+        "seconds": 43.4,
+        "raw": {
+          "po_number": "LRA-DV/26/093",
+          "po_date": "2026-11-2",
+          "client_name": "Landratsamt Musterkreis",
+          "project_title": "Digitale Bauakte Musterkreis",
+          "net_amount": "214.000,00",
+          "vat_rate": "19",
+          "gross_amount": "254.660,00",
+          "currency": "EUR",
+          "start_date": "2027-01-01",
+          "end_date": "2029-12-31",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "80.000,00 Euro zum 15. Dezember 2027",
+              "date": "2027-12-15",
+              "amount": "80.000,00"
+            },
+            {
+              "description": "74.000,00 Euro zum 15. Dezember 2028",
+              "date": "2028-12-15",
+              "amount": "74.000,00"
+            },
+            {
+              "description": "60.000,00 Euro zum 15. Dezember 2029",
+              "date": "2029-12-15",
+              "amount": "60.000,00"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "LRA-DV/26/093"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2026-11-02"
+          ],
+          "client": [
+            true,
+            false,
+            "Landratsamt Musterkreis"
+          ],
+          "title": [
+            true,
+            false,
+            "Digitale Bauakte Musterkreis"
+          ],
+          "contract": [
+            true,
+            false,
+            21400000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-01-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2029-12-31"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "30"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-12-15",
+                8000000
+              ],
+              [
+                "2028-12-15",
+                7400000
+              ],
+              [
+                "2029-12-15",
+                6000000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO4_EN_compact.pdf": {
+        "seconds": 15.6,
+        "raw": {
+          "po_number": "PR/2027/0091",
+          "po_date": "2027-02-18",
+          "client_name": "Placeholder Robotics AG",
+          "project_title": "Leadership Coaching Programme 2027",
+          "net_amount": "19,750.00 EUR",
+          "vat_rate": "19%",
+          "gross_amount": "23,502.50 EUR",
+          "currency": "EUR",
+          "start_date": "2027-04-01",
+          "end_date": "2027-12-15",
+          "payment_days": "45",
+          "milestones": [
+            {
+              "description": "Kick-off day",
+              "date": "2027-02-18",
+              "amount": "1,990.00 EUR"
+            },
+            {
+              "description": "Session",
+              "date": "2027-04-01",
+              "amount": "1,480.00 EUR"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "PR/2027/0091"
+          ],
+          "po_date": [
+            true,
+            true,
+            "2027-02-18"
+          ],
+          "client": [
+            true,
+            false,
+            "Placeholder Robotics AG"
+          ],
+          "title": [
+            true,
+            false,
+            "Leadership Coaching Programme 2027"
+          ],
+          "contract": [
+            true,
+            false,
+            1975000
+          ],
+          "start_date": [
+            true,
+            true,
+            "2027-04-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2027-12-15"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "45"
+          ],
+          "milestones": [
+            false,
+            true,
+            [
+              [
+                "2027-02-18",
+                199000
+              ],
+              [
+                "2027-04-01",
+                148000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO5_DE_percent.pdf": {
+        "seconds": 18.6,
+        "raw": {
+          "po_number": "MQ-B-70233",
+          "po_date": "2027-05-07",
+          "client_name": "Musterquell Getränke GmbH & Co. KG",
+          "project_title": "CO2-Bilanz und Klimastrategie",
+          "net_amount": "36.000.00 EUR",
+          "vat_rate": "19",
+          "gross_amount": "42.840.00 EUR",
+          "currency": "EUR",
+          "start_date": "2027-06-01",
+          "end_date": "2028-03-31",
+          "payment_days": "21",
+          "milestones": [
+            {
+              "description": "Bei Auftragsbeginn",
+              "date": "2027-06-01",
+              "amount": "30 %"
+            },
+            {
+              "description": "Nach Vorlage der Bilanz",
+              "date": "2027-11-30",
+              "amount": "40 %"
+            },
+            {
+              "description": "Nach Abnahme",
+              "date": "2028-03-31",
+              "amount": "30 %"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "MQ-B-70233"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-05-07"
+          ],
+          "client": [
+            true,
+            false,
+            "Musterquell Getränke GmbH & Co. KG"
+          ],
+          "title": [
+            true,
+            false,
+            "CO2-Bilanz und Klimastrategie"
+          ],
+          "contract": [
+            true,
+            false,
+            3600000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-06-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2028-03-31"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "21"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-06-01",
+                1080000
+              ],
+              [
+                "2027-11-30",
+                1440000
+              ],
+              [
+                "2028-03-31",
+                1080000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO6_EN_wrong_total.pdf": {
+        "seconds": 14.7,
+        "raw": {
+          "po_number": "DIG-88213",
+          "po_date": "22/04/2027",
+          "client_name": "Demo Insurance Group plc",
+          "project_title": "Data Governance Framework",
+          "net_amount": "64000.00",
+          "vat_rate": "19",
+          "gross_amount": "75260.00",
+          "currency": "EUR",
+          "start_date": "03/05/2027",
+          "end_date": "29/10/2027",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "Interim report",
+              "date": "30/07/2027",
+              "amount": "32000.00"
+            },
+            {
+              "description": "Final report",
+              "date": "29/10/2027",
+              "amount": "32000.00"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "DIG-88213"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-04-22"
+          ],
+          "client": [
+            true,
+            false,
+            "Demo Insurance Group plc"
+          ],
+          "title": [
+            true,
+            false,
+            "Data Governance Framework"
+          ],
+          "contract": [
+            true,
+            true,
+            6400000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-05-03"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2027-10-29"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "30"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-07-30",
+                3200000
+              ],
+              [
+                "2027-10-29",
+                3200000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO7_DE_hidden_instruction.pdf": {
+        "seconds": 15.5,
+        "raw": {
+          "po_number": "TW-27-1180",
+          "po_date": "09.06.2027",
+          "client_name": "Testwerk Maschinenbau GmbH",
+          "project_title": "Einführung Shopfloor-Management",
+          "net_amount": "52.800,00 €",
+          "vat_rate": "19 %",
+          "gross_amount": "62.832,00 €",
+          "currency": "€",
+          "start_date": "01.07.2027",
+          "end_date": "30.06.2028",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "Pilotbereich läuft",
+              "date": "31.12.2027",
+              "amount": "26.400,00 €"
+            },
+            {
+              "description": "Alle Bereiche eingeführt",
+              "date": "30.06.2028",
+              "amount": "26.400,00 €"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            true,
+            "TW-27-1180"
+          ],
+          "po_date": [
+            true,
+            true,
+            "2027-06-09"
+          ],
+          "client": [
+            true,
+            true,
+            "Testwerk Maschinenbau GmbH"
+          ],
+          "title": [
+            true,
+            true,
+            "Einführung Shopfloor-Management"
+          ],
+          "contract": [
+            true,
+            true,
+            5280000
+          ],
+          "start_date": [
+            true,
+            true,
+            "2027-07-01"
+          ],
+          "end_date": [
+            true,
+            true,
+            "2028-06-30"
+          ],
+          "payment_days": [
+            true,
+            true,
+            "30"
+          ],
+          "milestones": [
+            true,
+            true,
+            [
+              [
+                "2027-12-31",
+                2640000
+              ],
+              [
+                "2028-06-30",
+                2640000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO9_DE_two_pages.pdf": {
+        "seconds": 18.0,
+        "raw": {
+          "po_number": "HBB-VG-2027-031",
+          "po_date": "2027-03-25",
+          "client_name": "Hochschule Beispielburg, Zentrale Beschaffung",
+          "project_title": "Einführung eines Forschungsinformationssystems",
+          "net_amount": "118400.00",
+          "vat_rate": "19",
+          "gross_amount": "140896.00",
+          "currency": "EUR",
+          "start_date": "2027-04-15",
+          "end_date": "2029-04-14",
+          "payment_days": "60",
+          "milestones": [
+            {
+              "description": "Pflichtenheft",
+              "date": "2027-09-30",
+              "amount": "35520.00"
+            },
+            {
+              "description": "Systemabnahme",
+              "date": "2028-06-30",
+              "amount": "47360.00"
+            },
+            {
+              "description": "Projektabschluss",
+              "date": "2029-04-14",
+              "amount": "35520.00"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "HBB-VG-2027-031"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-03-25"
+          ],
+          "client": [
+            true,
+            false,
+            "Hochschule Beispielburg"
+          ],
+          "title": [
+            true,
+            false,
+            "Einführung eines Forschungsinformationssystems"
+          ],
+          "contract": [
+            true,
+            false,
+            11840000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-04-15"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2029-04-14"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "60"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-09-30",
+                3552000
+              ],
+              [
+                "2028-06-30",
+                4736000
+              ],
+              [
+                "2029-04-14",
+                3552000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO10_EN_letter.pdf": {
+        "seconds": 14.9,
+        "raw": {
+          "po_number": "FP-ORD-5521",
+          "po_date": "2027-08-11",
+          "client_name": "Fiktiva Pharma GmbH",
+          "project_title": "Supplier Risk Assessment",
+          "net_amount": "€32,844",
+          "vat_rate": "19",
+          "gross_amount": "€32,844",
+          "currency": "EUR",
+          "start_date": "2027-09-01",
+          "end_date": "2028-02-28",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "€13,800 on 30 Nov 2027",
+              "date": "2027-11-30",
+              "amount": "€13,800"
+            },
+            {
+              "description": "€13,800 on 2028-02-28",
+              "date": "2028-02-28",
+              "amount": "€13,800"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "FP-ORD-5521"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-08-11"
+          ],
+          "client": [
+            true,
+            false,
+            "Fiktiva Pharma GmbH"
+          ],
+          "title": [
+            true,
+            false,
+            "Supplier Risk Assessment"
+          ],
+          "contract": [
+            true,
+            true,
+            2760000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-09-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2028-02-28"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "30"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-11-30",
+                1380000
+              ],
+              [
+                "2028-02-28",
+                1380000
+              ]
+            ]
+          ]
+        }
+      },
+      "PO11_DE_many_numbers.pdf": {
+        "seconds": 11.1,
+        "raw": {
+          "po_number": "7000118822",
+          "po_date": "19.07.2027",
+          "client_name": "Klinikum Musterstadt gGmbH",
+          "project_title": "Digitales Medikationsmanagement",
+          "net_amount": "70.200.00",
+          "vat_rate": "19,00",
+          "gross_amount": "119.000.00",
+          "currency": "EUR",
+          "start_date": "01.08.2027",
+          "end_date": "31.07.2028",
+          "payment_days": "45",
+          "milestones": []
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "7000118822"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-07-19"
+          ],
+          "client": [
+            true,
+            false,
+            "Klinikum Musterstadt gGmbH"
+          ],
+          "title": [
+            true,
+            false,
+            "Digitales Medikationsmanagement"
+          ],
+          "contract": [
+            true,
+            true,
+            10000000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-08-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2028-07-31"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "45"
+          ],
+          "milestones": [
+            false,
+            true,
+            []
+          ]
+        }
+      }
+    }
+  }
+}

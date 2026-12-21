@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}{{ _('Users') }}, {{ _('Project Register') }}{% endblock %}
+{% block main %}
+<h1>{{ _('Users') }}</h1>{{ ui.error(errors, 'list') }}
+<div class="table"><table class="inputs"><thead><tr><th scope="col">{{ _('Name') }}</th><th scope="col">{{ _('Username') }}</th><th scope="col">{{ _('Projects') }}</th><th scope="col">{{ _('Role') }}</th><th scope="col">{{ _('Active') }}</th><th scope="col">{{ _('New password') }}</th><th scope="col"><span class="visually-hidden">{{ _('Save') }}</span></th></tr></thead><tbody>
+{% for u in rows %}<tr><th scope="row">{{ u.full_name }}</th><td>{{ u.username }}</td><td>{{ u.projects }}</td><td><select form="u{{ u.id }}" name="role" aria-label="{{ _('Role of {}').format(u.full_name) }}"><option value="pm"{{ ' selected' if u.role == 'pm' }}>{{ _('Project manager') }}</option><option value="admin"{{ ' selected' if u.role == 'admin' }}>{{ _('Admin') }}</option></select></td><td><input form="u{{ u.id }}" type="checkbox" name="active" value="1" aria-label="{{ _('{} is active').format(u.full_name) }}"{{ ' checked' if u.active }}></td><td><input form="u{{ u.id }}" type="password" name="password" autocomplete="new-password" aria-label="{{ _('New password for {}').format(u.full_name) }}"></td><td><form id="u{{ u.id }}" method="post" action="/users/{{ u.id }}">{{ ui.token(csrf) }}<button class="small">{{ _('Save') }}</button></form></td></tr>{% endfor %}
+</tbody></table></div>
+<section class="medium"><h2>{{ _('Add a user') }}</h2><form method="post" class="card grid">{{ ui.token(csrf) }}
+  {{ ui.field(errors, 'full_name', 'Full name', values['full_name'], required=true) }}{{ ui.field(errors, 'username', 'Username', values['username'], required=true, attrs='autocomplete="off"') }}
+  <div class="field"><label for="role">{{ _('Role') }}</label><select id="role" name="role"><option value="pm">{{ _('Project manager') }}</option><option value="admin">{{ _('Admin') }}</option></select>{{ ui.error(errors, 'role') }}</div>
+  {{ ui.field(errors, 'password', 'First password', '', 'password', true, 'At least %d characters.'|format(min_length), 'autocomplete="new-password"') }}
+  <div class="wide"><button class="primary">{{ _('Add user') }}</button></div></form></section>
+{% endblock %}

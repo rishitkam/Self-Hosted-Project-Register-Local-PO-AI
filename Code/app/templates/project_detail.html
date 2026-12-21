@@ -1,0 +1,61 @@
+{% extends 'base.html' %}{% block title %}{{ p.project_no }} {{ p.title }}{% endblock %}
+{% block main %}
+<div class="head"><div><p class="pno big">{{ p.project_no }}</p><h1>{{ p.title }}</h1><p>{{ p.client }} {{ ui.chip(p.status, STATUSES[p.status]) }}</p></div>
+  <div class="actions"><a class="button" href="/projects/{{ p.project_no }}/edit">{{ _('Edit project') }}</a></div></div>
+<dl class="facts">
+  <div><dt>{{ _('Contract value, net') }}</dt><dd>{{ p.contract_cents|eur }}</dd></div>
+  <div><dt>{{ _('Period') }}</dt><dd>{{ p.start_date|day }} {{ _('to') }} {{ p.end_date|day }}</dd></div>
+  <div><dt>{{ _('Project manager') }}</dt><dd>{{ p.pm_name }}</dd></div>
+  <div><dt>{{ _('Practice area') }}</dt><dd>{{ p.area_code }} {{ p.area_name }}</dd></div>
+  <div><dt>{{ _('Payment terms') }}</dt><dd>{{ p.payment_days }} {{ _('days') }}</dd></div>
+  {% if p.legacy_ref %}<div><dt>{{ _('Old number') }}</dt><dd>{{ p.legacy_ref }}</dd></div>{% endif %}
+</dl>
+{% if p.notes %}<p class="notes">{{ p.notes }}</p>{% endif %}
+
+<section id="orders"><div class="head"><h2>{{ _('Purchase orders') }}</h2><a class="button" href="/projects/{{ p.project_no }}/orders/new">{{ _('Add order') }}</a></div>
+{% if orders %}
+<div class="table" tabindex="0" role="region" aria-label="{{ _('Purchase orders') }}"><table>
+  <thead><tr><th scope="col">{{ _('PO number') }}</th><th scope="col">{{ _('Date') }}</th><th scope="col">{{ _('PDF') }}</th><th scope="col" class="num">{{ _('Net value') }}</th><th scope="col"><span class="visually-hidden">{{ _('Actions') }}</span></th></tr></thead>
+  <tbody>{% for o in orders %}
+    <tr><th scope="row">{{ o.number }}{% if o.client_id != p.client_id %} {{ _('from {}').format(o.client) }}{% endif %}</th><td>{{ o.order_date|day }}</td><td>{% if o.draft_id %}<a href="/po/{{ o.draft_id }}">{{ o.filename }}</a>{% else %}{{ _('None') }}{% endif %}</td><td class="num">{{ o.net_cents|eur or _('Not known') }}</td>
+    <td class="num">{% if not o.draft_id or user.role == 'admin' %}<form method="post" action="/orders/{{ o.id }}/delete" data-confirm="{{ _('Remove order {}? The contract value stays as it is.').format(o.number) }}">{{ ui.token(csrf) }}<button class="link danger" aria-label="{{ _('Remove order {}').format(o.number) }}">{{ _('Remove') }}</button></form>{% endif %}</td></tr>
+  {% endfor %}</tbody>
+  <tfoot><tr><th scope="row" colspan="3">{{ _('Total') }}</th><td class="num">{{ orders_total|eur }}</td><td></td></tr></tfoot>
+</table></div>
+{% set gap = p.contract_cents - orders_total %}
+{% if unknown %}<p class="notice">{{ _('The value of {} is not known, so the orders cannot be compared with the contract value. To enter it, remove the order and add it again.').format(unknown|join(', ')) }}</p>
+{% elif gap %}<p class="notice">{{ _('The orders add up to {}, the contract value is {}.').format(orders_total|eur, p.contract_cents|eur) }} {{ _('An order may be missing.' if gap > 0 else 'The contract value may need to be raised.') }}</p>{% endif %}
+{% else %}<p class="empty">{{ _('No purchase orders.') }}</p>{% endif %}</section>
+
+<section id="budget"><h2>{{ _('Budget by year') }}</h2>
+{% if budget_error %}<p class="error">{{ _('Error') }}: {{ _(budget_error) }}</p>{% endif %}
+<form method="post" action="/projects/{{ p.project_no }}/budgets">{{ ui.token(csrf) }}<input type="hidden" name="budget_version" value="{{ p.budget_version }}">
+<div class="table"><table class="inputs">
+  <thead><tr><th scope="col">{{ _('Year') }}</th><th scope="col" class="num">{{ _('Planned, €') }}</th><th scope="col" class="num">{{ _('Actual, €') }}</th></tr></thead>
+  <tbody>
+  {% for b in budgets if not entered %}<tr><td><input name="year" value="{{ b.year }}" inputmode="numeric" size="6" aria-label="{{ _('Year') }}"></td><td class="num"><input class="num" name="planned" value="{{ b.planned_cents|amount }}" inputmode="decimal" aria-label="{{ _('Planned {}, in euros').format(b.year) }}"></td><td class="num"><input class="num" name="actual" value="{{ b.actual_cents|amount }}" inputmode="decimal" aria-label="{{ _('Actual {}, in euros').format(b.year) }}"></td></tr>{% endfor %}
+  {% for y, a, b in entered or [] if y or a or b %}<tr><td><input name="year" value="{{ y }}" size="6" aria-label="{{ _('Year') }}"></td><td class="num"><input class="num" name="planned" value="{{ a }}" aria-label="{{ _('Planned, in euros') }}"></td><td class="num"><input class="num" name="actual" value="{{ b }}" aria-label="{{ _('Actual') }}"></td></tr>{% endfor %}
+  <tr><td><input name="year" inputmode="numeric" size="6" placeholder="{{ _('Year') }}" aria-label="{{ _('Year') }}"></td><td class="num"><input class="num" name="planned" inputmode="decimal" aria-label="{{ _('Planned, in euros') }}"></td><td class="num"><input class="num" name="actual" inputmode="decimal" aria-label="{{ _('Actual') }}"></td></tr>
+  </tbody>
+  <tfoot><tr><th scope="row">{{ _('Total') }}</th><td class="num">{{ planned_total|eur }}</td><td class="num">{{ actual_total|eur }}</td></tr></tfoot>
+</table></div>
+{% set gap = p.contract_cents - planned_total %}
+{% if budgets and gap %}<p class="notice">{{ _('{} of the contract value is not yet in the budget.' if gap > 0 else 'The budget is {} higher than the contract value.').format(gap|abs|eur) }}</p>{% endif %}
+<div class="actions"><button>{{ _('Save budget') }}</button><span class="hint">{{ _('To remove a year, clear the whole row.') }}</span></div></form></section>
+
+<section id="payments"><div class="head"><h2>{{ _('Payment schedule') }}</h2><a class="button" href="/projects/{{ p.project_no }}/payments/new">{{ _('Add payment') }}</a></div>
+{% if payments %}
+<div class="table" tabindex="0" role="region" aria-label="{{ _('Payment schedule') }}"><table>
+  <thead><tr><th scope="col">{{ _('Payment') }}</th><th scope="col">{{ _('Planned for') }}</th><th scope="col">{{ _('Invoice') }}</th><th scope="col">{{ _('Due') }}</th><th scope="col">{{ _('Status') }}</th><th scope="col" class="num">{{ _('Amount, net') }}</th><th scope="col" class="num">{{ _('Outstanding') }}</th><th scope="col"><span class="visually-hidden">{{ _('Actions') }}</span></th></tr></thead>
+  <tbody>{% for y in payments %}
+    <tr><th scope="row"><a href="/payments/{{ y.id }}">{{ y.description }}</a></th><td>{{ y.planned_date|day }}</td><td>{% if y.invoice_no %}{{ y.invoice_no }}, {{ y.invoice_date|day }}{% else %}{{ _('Not sent') }}{% endif %}</td><td>{{ y.due_date|day }}</td>
+    <td>{{ ui.payment_state(y, PAYMENT_STATUSES[y.state]) }}</td><td class="num">{{ y.amount_cents|eur }}</td><td class="num">{{ ui.outstanding(y) }}</td>
+    <td class="num">{{ ui.pay_actions(y, csrf, today, user.role == 'admin') }}</td></tr>
+  {% endfor %}</tbody>
+  <tfoot><tr><th scope="row" colspan="5">{{ _('Total') }}</th><td class="num">{{ schedule_total|eur }}</td><td class="num">{{ payments|selectattr('invoice_no')|sum('outstanding_cents')|eur }}</td><td></td></tr></tfoot>
+</table></div>
+{% set gap = p.contract_cents - schedule_total %}{% if gap and p.status != 'cancelled' %}<p class="notice">{{ _('{} of the contract value is not yet in the payment schedule.' if gap > 0 else 'The payment schedule is {} higher than the contract value.').format(gap|abs|eur) }}</p>{% endif %}
+{% else %}<p class="empty">{{ _('No payments planned.') }}</p>{% endif %}</section>
+
+<section><h2>{{ _('Changes to this project') }}</h2>{{ ui.log_table(log) }}</section>
+{% endblock %}

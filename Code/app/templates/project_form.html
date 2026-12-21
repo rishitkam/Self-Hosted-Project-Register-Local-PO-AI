@@ -1,0 +1,30 @@
+{% extends 'base.html' %}{% block title %}{{ project.project_no if project else _('New project') }}{% endblock %}
+{% block main %}
+<section class="medium">
+<h1>{% if project %}{{ _('Edit project') }} {{ ui.pno(project.project_no) }}{% else %}{{ _('New project') }}{% endif %}</h1>
+<p class="hint">{{ _('Fields marked * are required.') }}{% if not project %} {{ _('The project number is assigned when you save: start year, practice area, running number.') }}{% endif %}</p>
+<form method="post" class="card grid">
+  {{ ui.token(csrf) }}{% if project %}<input type="hidden" name="version" value="{{ values['version'] }}">{% endif %}
+  <div class="wide">{{ ui.error(errors, 'form') }}{{ ui.field(errors, 'title', 'Title', values['title'], required=true, attrs='maxlength="200"') }}</div>
+  <div class="wide">{{ ui.field(errors, 'client', 'Client', values['client'], required=true, attrs='maxlength="200" list="clients" autocomplete="off"') }}<datalist id="clients">{% for c in clients %}<option value="{{ c }}">{% endfor %}</datalist></div>
+  {% if not project %}
+  <div class="field"><label for="area_code">{{ _('Practice area') }} <span aria-hidden="true">*</span></label><select id="area_code" name="area_code" required><option value="">{{ _('Choose') }}</option>{% for a in areas %}<option value="{{ a.code }}"{{ ' selected' if values['area_code'] == a.code }}>{{ a.code }} {{ a.name }}</option>{% endfor %}</select>{{ ui.error(errors, 'area_code') }}</div>
+  {% else %}
+  <div class="field"><span class="label">{{ _('Practice area') }}</span><p class="fixed">{{ project.area_code }} {{ project.area_name }}</p><p class="hint">{{ _('Part of the project number, so it cannot change.') }}</p></div>
+  {% endif %}
+  <div class="field"><label for="status">{{ _('Status') }}</label><select id="status" name="status">{% for k, v in STATUSES.items() %}<option value="{{ k }}"{{ ' selected' if values['status'] == k }}>{{ _(v) }}</option>{% endfor %}</select>{{ ui.error(errors, 'status') }}</div>
+  {% if user.role == 'admin' %}<div class="field"><label for="pm_id">{{ _('Project manager') }} <span aria-hidden="true">*</span></label><select id="pm_id" name="pm_id" required>{% if project and project.pm_id not in people|map(attribute='id')|list %}<option value="{{ project.pm_id }}" selected>{{ project.pm_name }} ({{ _('inactive') }})</option>{% endif %}{% for u in people %}<option value="{{ u.id }}"{{ ' selected' if values['pm_id']|string == u.id|string }}>{{ u.full_name }}</option>{% endfor %}</select>{{ ui.error(errors, 'pm_id') }}</div>
+  {% else %}<div class="field"><span class="label">{{ _('Project manager') }}</span><p class="fixed">{{ project.pm_name if project else user.full_name }}</p></div>{% endif %}
+  {{ ui.field(errors, 'contract', 'Contract value, net, in €', values['contract'] if values['contract'] is defined else values['contract_cents']|amount, required=true, hint='For example 48.500,00', attrs='inputmode="decimal"') }}
+  {{ ui.field(errors, 'start_date', 'Start', values['start_date'], 'date', true) }}
+  {{ ui.field(errors, 'end_date', 'End', values['end_date'], 'date', true) }}
+  {% if not project %}
+  {{ ui.field(errors, 'po_number', 'PO number', values['po_number'], hint='Add further orders later on the project page.', attrs='maxlength="100"') }}
+  {{ ui.field(errors, 'po_date', 'PO date', values['po_date'], 'date') }}
+  {% endif %}
+  {{ ui.field(errors, 'payment_days', 'Payment terms in days', values['payment_days'], 'number', attrs='min="0" max="365"') }}
+  <div class="field wide"><label for="notes">{{ _('Notes') }}</label><textarea id="notes" name="notes" rows="3" maxlength="5000">{{ values['notes'] or '' }}</textarea></div>
+  {% if not project %}<label class="check wide"><input type="checkbox" name="split" value="1"{{ ' checked' if not errors or values['split'] }}> {{ _('Create yearly budgets, split by the number of months in each year') }}</label>{% endif %}
+  <div class="wide actions"><button class="primary">{{ _('Save project' if project else 'Create project') }}</button><a href="{{ '/projects/' ~ project.project_no if project else '/projects' }}">{{ _('Cancel') }}</a></div>
+</form></section>
+{% endblock %}

@@ -1,0 +1,1268 @@
+{
+  "ollama:qwen3:4b": {
+    "summary": {
+      "all": {
+        "correct": 124,
+        "total": 135,
+        "wrong": 11,
+        "wrong_but_warned": 7,
+        "correct_but_warned": 23,
+        "seconds_per_po": 23.6
+      }
+    },
+    "orders": {
+      "U01_DE_company.pdf": {
+        "seconds": 16.5,
+        "raw": {
+          "po_number": "4500231876",
+          "po_date": "18.01.2027",
+          "client_name": "Ohlenwerth Fördertechnik GmbH",
+          "project_title": "Kennzahlensystem für die Fertigung",
+          "net_amount": "42.480,00",
+          "vat_rate": "19,00",
+          "gross_amount": "50.551,20",
+          "currency": "EUR",
+          "start_date": "01.03.2027",
+          "end_date": "31.10.2027",
+          "payment_days": "30",
+          "milestones": []
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "4500231876"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-01-18"
+          ],
+          "client": [
+            true,
+            false,
+            "Ohlenwerth Fördertechnik GmbH"
+          ],
+          "title": [
+            true,
+            false,
+            "Kennzahlensystem für die Fertigung"
+          ],
+          "contract": [
+            true,
+            false,
+            4248000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-03-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2027-10-31"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "30"
+          ],
+          "milestones": [
+            true,
+            false,
+            []
+          ]
+        }
+      },
+      "U02_DE_municipality.pdf": {
+        "seconds": 28.3,
+        "raw": {
+          "po_number": "10-2027-0046",
+          "po_date": "22.02.2027",
+          "client_name": "Stadt Ellernried",
+          "project_title": "Organisationsuntersuchung Bürgerservice",
+          "net_amount": "58.900,00 EUR",
+          "vat_rate": "19",
+          "gross_amount": "70.091,00 EUR",
+          "currency": "EUR",
+          "start_date": "15.03.2027",
+          "end_date": "17.12.2027",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "Zwischenbericht liegt vor",
+              "date": "30.06.2027",
+              "amount": "20.000,00 EUR"
+            },
+            {
+              "description": "Workshops durchgeführt",
+              "date": "30.09.2027",
+              "amount": "20.000,00 EUR"
+            },
+            {
+              "description": "Abschlussbericht abgenommen",
+              "date": "17.12.2027",
+              "amount": "18.900,00 EUR"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "10-2027-0046"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-02-22"
+          ],
+          "client": [
+            true,
+            false,
+            "Stadt Ellernried"
+          ],
+          "title": [
+            true,
+            false,
+            "Organisationsuntersuchung Bürgerservice"
+          ],
+          "contract": [
+            true,
+            false,
+            5890000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-03-15"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2027-12-17"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "30"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-06-30",
+                2000000
+              ],
+              [
+                "2027-09-30",
+                2000000
+              ],
+              [
+                "2027-12-17",
+                1890000
+              ]
+            ]
+          ]
+        }
+      },
+      "U03_EN_company.pdf": {
+        "seconds": 23.9,
+        "raw": {
+          "po_number": "CMD-PO-20318",
+          "po_date": "12-Apr-2027",
+          "client_name": "Corvannis Medical Devices GmbH",
+          "project_title": "Supplier Qualification Programme",
+          "net_amount": "31,200.00",
+          "vat_rate": "19",
+          "gross_amount": "37,128.00",
+          "currency": "EUR",
+          "start_date": "19-Apr-2027",
+          "end_date": "17-Dec-2027",
+          "payment_days": "45",
+          "milestones": [
+            {
+              "description": "Invoice 1",
+              "date": "30-Jun-2027",
+              "amount": "12,400.00"
+            },
+            {
+              "description": "Invoice 2",
+              "date": "30-Sep-2027",
+              "amount": "9,400.00"
+            },
+            {
+              "description": "Invoice 3",
+              "date": "17-Dec-2027",
+              "amount": "9,400.00"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "CMD-PO-20318"
+          ],
+          "po_date": [
+            false,
+            true,
+            ""
+          ],
+          "client": [
+            true,
+            false,
+            "Corvannis Medical Devices GmbH"
+          ],
+          "title": [
+            true,
+            false,
+            "Supplier Qualification Programme"
+          ],
+          "contract": [
+            true,
+            false,
+            3120000
+          ],
+          "start_date": [
+            false,
+            true,
+            ""
+          ],
+          "end_date": [
+            false,
+            true,
+            ""
+          ],
+          "payment_days": [
+            true,
+            false,
+            "45"
+          ],
+          "milestones": [
+            false,
+            true,
+            [
+              [
+                "",
+                1240000
+              ],
+              [
+                "",
+                940000
+              ],
+              [
+                "",
+                940000
+              ]
+            ]
+          ]
+        }
+      },
+      "U04_DE_hospital.pdf": {
+        "seconds": 15.7,
+        "raw": {
+          "po_number": "EK-27-00913",
+          "po_date": "09.03.2027",
+          "client_name": "Kreisklinik Dornwiesen gGmbH",
+          "project_title": "Notfallkonzept IT-Ausfall",
+          "net_amount": "24.650,00 €",
+          "vat_rate": "19",
+          "gross_amount": "29.333,50 €",
+          "currency": "EUR",
+          "start_date": "",
+          "end_date": "29.10.2027",
+          "payment_days": "21",
+          "milestones": []
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "EK-27-00913"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-03-09"
+          ],
+          "client": [
+            true,
+            false,
+            "Kreisklinik Dornwiesen gGmbH"
+          ],
+          "title": [
+            true,
+            false,
+            "Notfallkonzept IT-Ausfall"
+          ],
+          "contract": [
+            true,
+            false,
+            2465000
+          ],
+          "start_date": [
+            true,
+            true,
+            ""
+          ],
+          "end_date": [
+            true,
+            false,
+            "2027-10-29"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "21"
+          ],
+          "milestones": [
+            true,
+            false,
+            []
+          ]
+        }
+      },
+      "U05_DE_foundation.pdf": {
+        "seconds": 20.7,
+        "raw": {
+          "po_number": "AKS 2027/18",
+          "po_date": "6. April 2027",
+          "client_name": "Adelheid-Kornblum-Stiftung",
+          "project_title": "Wirkungsmessung Klangwerkstatt",
+          "net_amount": "19.600,00",
+          "vat_rate": "",
+          "gross_amount": "",
+          "currency": "Euro",
+          "start_date": "1. Mai 2027",
+          "end_date": "30. April 2028",
+          "payment_days": "14",
+          "milestones": [
+            {
+              "description": "First payment",
+              "date": "1. November 2027",
+              "amount": "9.800,00"
+            },
+            {
+              "description": "Second payment",
+              "date": "30. April 2028",
+              "amount": "9.800,00"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "AKS 2027/18"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-04-06"
+          ],
+          "client": [
+            true,
+            false,
+            "Adelheid-Kornblum-Stiftung"
+          ],
+          "title": [
+            true,
+            false,
+            "Wirkungsmessung Klangwerkstatt"
+          ],
+          "contract": [
+            true,
+            true,
+            1960000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-05-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2028-04-30"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "14"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-11-01",
+                980000
+              ],
+              [
+                "2028-04-30",
+                980000
+              ]
+            ]
+          ]
+        }
+      },
+      "U06_DE_company.pdf": {
+        "seconds": 31.6,
+        "raw": {
+          "po_number": "ZE-100-66207",
+          "po_date": "24.05.2027",
+          "client_name": "Hallerstedt Feinguss GmbH",
+          "project_title": "Einführung eines Ideenmanagements",
+          "net_amount": "46.000,00 €",
+          "vat_rate": "19",
+          "gross_amount": "54.740,00 €",
+          "currency": "EUR",
+          "start_date": "21.06.2027",
+          "end_date": "28.02.2028",
+          "payment_days": "14",
+          "milestones": [
+            {
+              "description": "Teilrechnung: 23.000,00 € netto am 30.09.2027 nach dem Start in Werk Nord",
+              "date": "30.09.2027",
+              "amount": "23.000,00 €"
+            },
+            {
+              "description": "Teilrechnung: 23.000,00 € netto am 28.02.2028 nach der Abnahme durch beide Werke",
+              "date": "28.02.2028",
+              "amount": "23.000,00 €"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "ZE-100-66207"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-05-24"
+          ],
+          "client": [
+            true,
+            true,
+            "Hallerstedt Feinguss GmbH"
+          ],
+          "title": [
+            true,
+            false,
+            "Einführung eines Ideenmanagements"
+          ],
+          "contract": [
+            true,
+            false,
+            4600000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-06-21"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2028-02-28"
+          ],
+          "payment_days": [
+            false,
+            false,
+            "14"
+          ],
+          "milestones": [
+            true,
+            true,
+            [
+              [
+                "2027-09-30",
+                2300000
+              ],
+              [
+                "2028-02-28",
+                2300000
+              ]
+            ]
+          ]
+        }
+      },
+      "U07_DE_university.pdf": {
+        "seconds": 15.3,
+        "raw": {
+          "po_number": "THR-27/0388",
+          "po_date": "11.05.2027",
+          "client_name": "Technische Hochschule Rabenfels",
+          "project_title": "Evaluation Studierenservice",
+          "net_amount": "16.380,00 EUR",
+          "vat_rate": "19",
+          "gross_amount": "19.492,20 EUR",
+          "currency": "EUR",
+          "start_date": "01.06.2027",
+          "end_date": "30.11.2027",
+          "payment_days": "30",
+          "milestones": []
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "THR-27/0388"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-05-11"
+          ],
+          "client": [
+            true,
+            false,
+            "Technische Hochschule Rabenfels"
+          ],
+          "title": [
+            false,
+            true,
+            "Evaluation Studierenservice"
+          ],
+          "contract": [
+            true,
+            false,
+            1638000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-06-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2027-11-30"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "30"
+          ],
+          "milestones": [
+            true,
+            false,
+            []
+          ]
+        }
+      },
+      "U08_EN_university.pdf": {
+        "seconds": 26.3,
+        "raw": {
+          "po_number": "GUAS-2027-1142",
+          "po_date": "7 June 2027",
+          "client_name": "Grauwitz University of Applied Sciences",
+          "project_title": "Strategic Plan for International Partnerships",
+          "net_amount": "EUR 54,600.00",
+          "vat_rate": "19",
+          "gross_amount": "EUR 64,974.00",
+          "currency": "EUR",
+          "start_date": "1 July 2027",
+          "end_date": "30 June 2028",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "Review of partnerships",
+              "date": "31 October 2027",
+              "amount": "EUR 18,200.00"
+            },
+            {
+              "description": "Interviews completed",
+              "date": "29 February 2028",
+              "amount": "EUR 18,200.00"
+            },
+            {
+              "description": "Final plan presented",
+              "date": "30 June 2028",
+              "amount": "EUR 18,200.00"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "GUAS-2027-1142"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-06-07"
+          ],
+          "client": [
+            true,
+            false,
+            "Grauwitz University of Applied Sciences"
+          ],
+          "title": [
+            true,
+            false,
+            "Strategic Plan for International Partnerships"
+          ],
+          "contract": [
+            true,
+            false,
+            5460000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-07-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2028-06-30"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "30"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-10-31",
+                1820000
+              ],
+              [
+                "2028-02-29",
+                1820000
+              ],
+              [
+                "2028-06-30",
+                1820000
+              ]
+            ]
+          ]
+        }
+      },
+      "U09_DE_county.pdf": {
+        "seconds": 28.4,
+        "raw": {
+          "po_number": "61-27-0093",
+          "po_date": "15.06.2027",
+          "client_name": "Landkreis Ostrauen Kreishaus",
+          "project_title": "Fortschreibung Nahverkehrsplan",
+          "net_amount": "126.000,00 EUR",
+          "vat_rate": "19",
+          "gross_amount": "149.940,00 EUR",
+          "currency": "EUR",
+          "start_date": "01.07.2027",
+          "end_date": "31.12.2029",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "Teilbetrag netto in EUR",
+              "date": "15.11.2027",
+              "amount": "36.000,00 EUR"
+            },
+            {
+              "description": "Teilbetrag netto in EUR",
+              "date": "15.11.2028",
+              "amount": "54.000,00 EUR"
+            },
+            {
+              "description": "Teilbetrag netto in EUR",
+              "date": "15.11.2029",
+              "amount": "36.000,00 EUR"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "61-27-0093"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-06-15"
+          ],
+          "client": [
+            false,
+            false,
+            "Landkreis Ostrauen Kreishaus"
+          ],
+          "title": [
+            true,
+            false,
+            "Fortschreibung Nahverkehrsplan"
+          ],
+          "contract": [
+            true,
+            false,
+            12600000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-07-01"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2029-12-31"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "30"
+          ],
+          "milestones": [
+            true,
+            true,
+            [
+              [
+                "2027-11-15",
+                3600000
+              ],
+              [
+                "2028-11-15",
+                5400000
+              ],
+              [
+                "2029-11-15",
+                3600000
+              ]
+            ]
+          ]
+        }
+      },
+      "U10_DE_company.pdf": {
+        "seconds": 23.7,
+        "raw": {
+          "po_number": "2027/311",
+          "po_date": "02.08.2027",
+          "client_name": "Baugenossenschaft Eulengrund eG",
+          "project_title": "Digitalisierung der Mieterakten",
+          "net_amount": "37.250,00 €",
+          "vat_rate": "19",
+          "gross_amount": "44.327,50 €",
+          "currency": "€",
+          "start_date": "16.08.2027",
+          "end_date": "30.06.2028",
+          "payment_days": "14",
+          "milestones": [
+            {
+              "description": "Abschlag 1",
+              "date": "30.11.2027",
+              "amount": "12.000,00 €"
+            },
+            {
+              "description": "Abschlag 2",
+              "date": "29.02.2028",
+              "amount": "12.000,00 €"
+            },
+            {
+              "description": "Schlussrechnung",
+              "date": "30.06.2028",
+              "amount": "13.250,00 €"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "2027/311"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-08-02"
+          ],
+          "client": [
+            true,
+            false,
+            "Baugenossenschaft Eulengrund eG"
+          ],
+          "title": [
+            true,
+            false,
+            "Digitalisierung der Mieterakten"
+          ],
+          "contract": [
+            true,
+            false,
+            3725000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-08-16"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2028-06-30"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "14"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-11-30",
+                1200000
+              ],
+              [
+                "2028-02-29",
+                1200000
+              ],
+              [
+                "2028-06-30",
+                1325000
+              ]
+            ]
+          ]
+        }
+      },
+      "U11_EN_company.pdf": {
+        "seconds": 21.8,
+        "raw": {
+          "po_number": "TC/PUR/27-0654",
+          "po_date": "26 August 2027",
+          "client_name": "Tessaline Coatings GmbH",
+          "project_title": "Predictive Maintenance Roadmap",
+          "net_amount": "€ 54,500.00",
+          "vat_rate": "19",
+          "gross_amount": "€ 64,855.00",
+          "currency": "EUR",
+          "start_date": "6 Sep 2027",
+          "end_date": "30 Sep 2028",
+          "payment_days": "60",
+          "milestones": [
+            {
+              "description": "Baseline and target picture",
+              "date": "30 November 2027",
+              "amount": "€ 21,500.00"
+            },
+            {
+              "description": "Pilot in two plants",
+              "date": "31 March 2028",
+              "amount": "€ 33,000.00"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            true,
+            "TC/PUR/27-0654"
+          ],
+          "po_date": [
+            true,
+            true,
+            "2027-08-26"
+          ],
+          "client": [
+            true,
+            true,
+            "Tessaline Coatings GmbH"
+          ],
+          "title": [
+            true,
+            true,
+            "Predictive Maintenance Roadmap"
+          ],
+          "contract": [
+            true,
+            true,
+            5450000
+          ],
+          "start_date": [
+            true,
+            true,
+            "2027-09-06"
+          ],
+          "end_date": [
+            false,
+            true,
+            "2028-09-30"
+          ],
+          "payment_days": [
+            true,
+            true,
+            "60"
+          ],
+          "milestones": [
+            true,
+            true,
+            [
+              [
+                "2027-11-30",
+                2150000
+              ],
+              [
+                "2028-03-31",
+                3300000
+              ]
+            ]
+          ]
+        }
+      },
+      "U12_DE_hospital.pdf": {
+        "seconds": 24.4,
+        "raw": {
+          "po_number": "880417",
+          "po_date": "14.09.2027",
+          "client_name": "Krankenhaus Birkenhöh gGmbH",
+          "project_title": "Strategieentwicklung Ambulantes Zentrum",
+          "net_amount": "60.050,00 €",
+          "vat_rate": "19",
+          "gross_amount": "71.459,50 €",
+          "currency": "€",
+          "start_date": "04.10.2027",
+          "end_date": "31.05.2028",
+          "payment_days": "60",
+          "milestones": [
+            {
+              "description": "Beratertag Projektleitung",
+              "date": "",
+              "amount": "41.280,00 €"
+            },
+            {
+              "description": "Beratertag Analyse",
+              "date": "",
+              "amount": "16.920,00 €"
+            },
+            {
+              "description": "Nebenkosten pauschal",
+              "date": "",
+              "amount": "1.850,00 €"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            true,
+            "880417"
+          ],
+          "po_date": [
+            true,
+            true,
+            "2027-09-14"
+          ],
+          "client": [
+            true,
+            true,
+            "Krankenhaus Birkenhöh gGmbH"
+          ],
+          "title": [
+            true,
+            true,
+            "Strategieentwicklung Ambulantes Zentrum"
+          ],
+          "contract": [
+            true,
+            true,
+            6005000
+          ],
+          "start_date": [
+            true,
+            true,
+            "2027-10-04"
+          ],
+          "end_date": [
+            true,
+            true,
+            "2028-05-31"
+          ],
+          "payment_days": [
+            true,
+            true,
+            "60"
+          ],
+          "milestones": [
+            false,
+            true,
+            [
+              [
+                "",
+                4128000
+              ],
+              [
+                "",
+                1692000
+              ],
+              [
+                "",
+                185000
+              ]
+            ]
+          ]
+        }
+      },
+      "U13_DE_company.pdf": {
+        "seconds": 34.0,
+        "raw": {
+          "po_number": "WV-BE-270873",
+          "po_date": "17.09.2027",
+          "client_name": "Wendelkamp Verpackungen GmbH & Co. KG",
+          "project_title": "Materialflussplanung Halle 4",
+          "net_amount": "88.000,00 €",
+          "vat_rate": "19",
+          "gross_amount": "104.720,00 €",
+          "currency": "EUR",
+          "start_date": "04.10.2027",
+          "end_date": "30.06.2028",
+          "payment_days": "14",
+          "milestones": [
+            {
+              "description": "Variantenvergleich freigegeben",
+              "date": "17.12.2027",
+              "amount": "26.400,00 €"
+            },
+            {
+              "description": "Feinlayout freigegeben",
+              "date": "31.03.2028",
+              "amount": "35.200,00 €"
+            },
+            {
+              "description": "Umsetzung abgenommen",
+              "date": "30.06.2028",
+              "amount": "26.400,00 €"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "WV-BE-270873"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-09-17"
+          ],
+          "client": [
+            true,
+            false,
+            "Wendelkamp Verpackungen GmbH & Co. KG"
+          ],
+          "title": [
+            true,
+            false,
+            "Materialflussplanung Halle 4"
+          ],
+          "contract": [
+            true,
+            false,
+            8800000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-10-04"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2028-06-30"
+          ],
+          "payment_days": [
+            false,
+            false,
+            "14"
+          ],
+          "milestones": [
+            true,
+            false,
+            [
+              [
+                "2027-12-17",
+                2640000
+              ],
+              [
+                "2028-03-31",
+                3520000
+              ],
+              [
+                "2028-06-30",
+                2640000
+              ]
+            ]
+          ]
+        }
+      },
+      "U14_EN_company.pdf": {
+        "seconds": 29.3,
+        "raw": {
+          "po_number": "7100-55318",
+          "po_date": "21 September 2027",
+          "client_name": "Quillbrook Rail Components SE",
+          "project_title": "Harmonised Order-to-Cash Process",
+          "net_amount": "148,500.00",
+          "vat_rate": "19",
+          "gross_amount": "176,715.00",
+          "currency": "EUR",
+          "start_date": "4 October 2027",
+          "end_date": "29 September 2028",
+          "payment_days": "30",
+          "milestones": [
+            {
+              "description": "D1 Review report",
+              "date": "10 December 2027",
+              "amount": "44,550.00"
+            },
+            {
+              "description": "D2 Process manual",
+              "date": "12 May 2028",
+              "amount": "59,400.00"
+            },
+            {
+              "description": "D3 Final report",
+              "date": "15 September 2028",
+              "amount": "44,550.00"
+            }
+          ]
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "7100-55318"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-09-21"
+          ],
+          "client": [
+            true,
+            false,
+            "Quillbrook Rail Components SE"
+          ],
+          "title": [
+            true,
+            false,
+            "Harmonised Order-to-Cash Process"
+          ],
+          "contract": [
+            true,
+            false,
+            14850000
+          ],
+          "start_date": [
+            true,
+            false,
+            "2027-10-04"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2028-09-29"
+          ],
+          "payment_days": [
+            true,
+            false,
+            "30"
+          ],
+          "milestones": [
+            false,
+            false,
+            [
+              [
+                "2027-12-10",
+                4455000
+              ],
+              [
+                "2028-05-12",
+                5940000
+              ],
+              [
+                "2028-09-15",
+                4455000
+              ]
+            ]
+          ]
+        }
+      },
+      "U15_DE_municipality.pdf": {
+        "seconds": 14.1,
+        "raw": {
+          "po_number": "HW-2027-15",
+          "po_date": "20. Januar 2027",
+          "client_name": "Gemeinde Haselwarft",
+          "project_title": "Moderation Leitbildprozess",
+          "net_amount": "8.400,00 €",
+          "vat_rate": "19",
+          "gross_amount": "9.996,00 €",
+          "currency": "EUR",
+          "start_date": "22. Februar 2027",
+          "end_date": "30. Juli 2027",
+          "payment_days": "",
+          "milestones": []
+        },
+        "fields": {
+          "po_number": [
+            true,
+            false,
+            "HW-2027-15"
+          ],
+          "po_date": [
+            true,
+            false,
+            "2027-01-20"
+          ],
+          "client": [
+            true,
+            false,
+            "Gemeinde Haselwarft"
+          ],
+          "title": [
+            true,
+            false,
+            "Moderation Leitbildprozess"
+          ],
+          "contract": [
+            true,
+            false,
+            840000
+          ],
+          "start_date": [
+            true,
+            true,
+            "2027-02-22"
+          ],
+          "end_date": [
+            true,
+            false,
+            "2027-07-30"
+          ],
+          "payment_days": [
+            true,
+            true,
+            ""
+          ],
+          "milestones": [
+            true,
+            false,
+            []
+          ]
+        }
+      }
+    }
+  }
+}

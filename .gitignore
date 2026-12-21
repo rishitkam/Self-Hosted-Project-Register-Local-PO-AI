@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+Code/data/secret.key
+Code/data/app.log
+Code/data/uploads/
+Code/data/*.db-wal
+Code/data/*.db-shm

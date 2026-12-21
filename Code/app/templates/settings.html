@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block title %}{{ _('Settings') }}, {{ _('Project Register') }}{% endblock %}
+{% block main %}
+<section class="medium"><h1>{{ _('Settings') }}</h1>
+<form method="post" class="card grid">{{ ui.token(csrf) }}
+  <div class="field wide"><label for="language">{{ _('Default language') }}</label><select id="language" name="language">{% for code, name in LANGUAGES.items() %}<option value="{{ code }}"{{ ' selected' if s['language'] == code }}>{{ name }}</option>{% endfor %}</select><p class="hint">{{ _('For new sessions. Everyone can switch with the button at the top.') }}</p></div>
+  <h2 class="wide">{{ _('Purchase order reader') }}</h2>
+  <fieldset class="wide"><legend>{{ _('Default reader') }}</legend>{% for k, v in ENGINES.items() %}<label class="check"><input type="radio" name="engine" value="{{ k }}"{{ ' checked' if s['engine'] == k }}> {{ _(v) }}</label>{% endfor %}{{ ui.error(errors, 'engine') }}</fieldset>
+  <div class="wide">{{ ui.field(errors, 'company_name', 'Our company', s['company_name'], required=true, hint='Helps the reader to tell us from the client.') }}</div>
+  {{ ui.field(errors, 'ollama_url', 'Ollama address', s['ollama_url']) }}
+  {{ ui.field(errors, 'ollama_model', 'Ollama model', s['ollama_model'], hint=('Installed: ' ~ models|join(', ')) if models else 'Ollama is not running or has no model.', attrs='list="models"') }}<datalist id="models">{% for m in models %}<option value="{{ m }}">{% endfor %}</datalist>
+  {{ ui.field(errors, 'openai_url', 'OpenAI-compatible address', s['openai_url'], hint='For LM Studio, llama.cpp or vLLM on this network.') }}
+  {{ ui.field(errors, 'openai_model', 'OpenAI-compatible model', s['openai_model'], hint=('Offered: ' ~ openai_models|join(', ')) if openai_models else 'This server is not running or offers no model.', attrs='list="openai-models"') }}<datalist id="openai-models">{% for m in openai_models %}<option value="{{ m }}">{% endfor %}</datalist>
+  {{ ui.field(errors, 'timeout_s', 'Longest wait in seconds', s['timeout_s'], 'number', attrs='min="5" max="900"') }}
+  <label class="check wide"><input type="checkbox" name="fallback_rules" value="1"{{ ' checked' if s['fallback_rules'] == '1' }}> {{ _('If the model is not available, use the offline rules') }}</label>
+  <p class="hint wide">{{ _('Only addresses on this computer or in the private network are accepted.') }}</p>
+  <div class="wide actions"><button class="primary">{{ _('Save settings') }}</button><button form="test">{{ _('Test saved reader') }}</button></div>
+</form>
+<form id="test" method="post" action="/settings/test" data-busy="{{ _('Testing the reader.') }}">{{ ui.token(csrf) }}</form>
+
+<h2 id="areas">{{ _('Practice areas') }}</h2><p>{{ _('The two digits in the middle of each project number.') }}</p>{{ ui.error(errors, 'area') }}
+<table class="inputs"><thead><tr><th scope="col">{{ _('Code') }}</th><th scope="col">{{ _('Name') }}</th><th scope="col">{{ _('In use') }}</th><th scope="col"><span class="visually-hidden">{{ _('Save') }}</span></th></tr></thead><tbody>
+{% for a in areas %}<tr><td><span class="pno">{{ a.code }}</span></td><td><input form="area-{{ a.code }}" name="name" value="{{ a.name }}" aria-label="{{ _('Name of {}').format(a.code) }}" required></td><td><label class="check"><input form="area-{{ a.code }}" type="checkbox" name="active" value="1"{{ ' checked' if a.active }}> {{ a.used }} {{ _('project' if a.used == 1 else 'projects') }}</label></td><td><form id="area-{{ a.code }}" method="post" action="/areas">{{ ui.token(csrf) }}<input type="hidden" name="code" value="{{ a.code }}"><button class="small">{{ _('Save') }}</button></form></td></tr>{% endfor %}
+<tr><td><input form="area-new" name="code" size="3" maxlength="2" pattern="[0-9]{2}" placeholder="06" aria-label="{{ _('New code') }}" required></td><td><input form="area-new" name="name" aria-label="{{ _('Name of the new area') }}" required></td><td></td><td><form id="area-new" method="post" action="/areas">{{ ui.token(csrf) }}<input type="hidden" name="new" value="1"><input type="hidden" name="active" value="1"><button class="small">{{ _('Add') }}</button></form></td></tr>
+</tbody></table></section>
+{% endblock %}

@@ -1,0 +1,800 @@
+{
+ "N01_framework_calloff.pdf": {
+  "right": 8,
+  "silent": {
+   "milestones": [
+    [
+     "2027-03-01",
+     1488000
+    ],
+    [
+     "2027-03-01",
+     4712000
+    ]
+   ]
+  },
+  "warned": {},
+  "falsewarn": [],
+  "raw": {
+   "po_number": "RV-2025-0308/07",
+   "po_date": "08.02.2027",
+   "client_name": "Nordwall Antriebstechnik GmbH",
+   "project_title": "Schulungsreihe Arbeitssicherheit",
+   "net_amount": "62.000,00 €",
+   "vat_rate": "19",
+   "gross_amount": "73.780,00 €",
+   "currency": "EUR",
+   "start_date": "01.03.2027",
+   "end_date": "30.11.2027",
+   "payment_days": "45",
+   "milestones": [
+    {
+     "description": "Konzeption",
+     "date": "01.03.2027",
+     "amount": "14.880,00 €"
+    },
+    {
+     "description": "Durchführung Schulungen",
+     "date": "01.03.2027",
+     "amount": "47.120,00 €"
+    }
+   ]
+  },
+  "warnings": {},
+  "chars": 930,
+  "sec": 23.8,
+  "prompt_eval_count": 808,
+  "eval_count": 267,
+  "done_reason": "stop"
+ },
+ "N02_aenderungsbestellung.pdf": {
+  "right": 7,
+  "silent": {
+   "po_date": "2027-01-11"
+  },
+  "warned": {
+   "contract": 8400000
+  },
+  "falsewarn": [
+   "milestones"
+  ],
+  "raw": {
+   "po_number": "HKL-440917",
+   "po_date": "11.01.2027",
+   "client_name": "Hafenkontor Lüttmer SE",
+   "project_title": "Einführung Terminalsteuerung",
+   "net_amount": "84.000,00 €",
+   "vat_rate": "19",
+   "gross_amount": "116.025,00 €",
+   "currency": "€",
+   "start_date": "01.02.2027",
+   "end_date": "31.03.2028",
+   "payment_days": "14",
+   "milestones": [
+    {
+     "description": "42.000,00 €",
+     "date": "30.06.2027",
+     "amount": "42.000,00 €"
+    },
+    {
+     "description": "42.000,00 €",
+     "date": "31.12.2027",
+     "amount": "42.000,00 €"
+    },
+    {
+     "description": "Mehrbetrag",
+     "date": "31.03.2028",
+     "amount": "13.500,00 €"
+    }
+   ]
+  },
+  "warnings": {
+   "contract": "Net plus 19 % VAT is 99.960,00 €, but the gross amount read is 116.025,00 €. Please check the PDF.",
+   "milestones": "The payments add up to 97.500,00 €, the net amount is 84.000,00 €."
+  },
+  "chars": 782,
+  "sec": 49.5,
+  "prompt_eval_count": 779,
+  "eval_count": 318,
+  "done_reason": "stop"
+ },
+ "N03_eventualpositionen.pdf": {
+  "right": 9,
+  "silent": {},
+  "warned": {},
+  "falsewarn": [],
+  "raw": {
+   "po_number": "OL-2027-B-14",
+   "po_date": "04.03.2027",
+   "client_name": "Gemeinde Oberlinden",
+   "project_title": "Verkehrskonzept Ortskern",
+   "net_amount": "41.600,00 €",
+   "vat_rate": "19",
+   "gross_amount": "49.504,00 €",
+   "currency": "€",
+   "start_date": "15.03.2027",
+   "end_date": "17.12.2027",
+   "payment_days": "30",
+   "milestones": []
+  },
+  "warnings": {},
+  "chars": 908,
+  "sec": 36.8,
+  "prompt_eval_count": 750,
+  "eval_count": 165,
+  "done_reason": "stop"
+ },
+ "N04_rabatt_skonto.pdf": {
+  "right": 7,
+  "silent": {},
+  "warned": {
+   "contract": 5000000,
+   "milestones": [
+    [
+     "",
+     5364520
+    ]
+   ]
+  },
+  "falsewarn": [],
+  "raw": {
+   "po_number": "KF 27-3381",
+   "po_date": "22.02.2027",
+   "client_name": "Kaltenbrunn Feinkost KG",
+   "project_title": "Prozessoptimierung Abfüllung",
+   "net_amount": "50.000,00 €",
+   "vat_rate": "19",
+   "gross_amount": "54.740,00 €",
+   "currency": "€",
+   "start_date": "05.04.2027",
+   "end_date": "29.10.2027",
+   "payment_days": "60",
+   "milestones": [
+    {
+     "description": "bei Skonto 2 %",
+     "date": "",
+     "amount": "53.645,20 €"
+    }
+   ]
+  },
+  "warnings": {
+   "contract": "Net plus 19 % VAT is 59.500,00 €, but the gross amount read is 54.740,00 €. Please check the PDF.",
+   "milestones": "The payments add up to 53.645,20 €, the net amount is 50.000,00 €."
+  },
+  "chars": 576,
+  "sec": 41.4,
+  "prompt_eval_count": 649,
+  "eval_count": 205,
+  "done_reason": "stop"
+ },
+ "N05_mixed_vat.pdf": {
+  "right": 8,
+  "silent": {
+   "title": "Thema Redaktionsleitfaden Barrierefreiheit"
+  },
+  "warned": {},
+  "falsewarn": [
+   "contract"
+  ],
+  "raw": {
+   "po_number": "VF-2027-0622",
+   "po_date": "30.06.2027",
+   "client_name": "Verlag Federkiel & Sohn GmbH",
+   "project_title": "Thema Redaktionsleitfaden Barrierefreiheit",
+   "net_amount": "42.200,00 €",
+   "vat_rate": "19",
+   "gross_amount": "49.714,00 €",
+   "currency": "€",
+   "start_date": "12.07.2027",
+   "end_date": "28.02.2028",
+   "payment_days": "30",
+   "milestones": [
+    {
+     "description": "Abschlag",
+     "date": "31.10.2027",
+     "amount": "20.000,00 €"
+    },
+    {
+     "description": "Rest",
+     "date": "28.02.2028",
+     "amount": "22.200,00 €"
+    }
+   ]
+  },
+  "warnings": {
+   "contract": "Net plus 19 % VAT is 50.218,00 €, but the gross amount read is 49.714,00 €. Please check the PDF."
+  },
+  "chars": 616,
+  "sec": 24.1,
+  "prompt_eval_count": 692,
+  "eval_count": 263,
+  "done_reason": "stop"
+ },
+ "N06_reverse_charge.pdf": {
+  "right": 5,
+  "silent": {},
+  "warned": {
+   "po_date": "",
+   "contract": null,
+   "end_date": "",
+   "milestones": [
+    [
+     "2027-06-30",
+     null
+    ],
+    [
+     "",
+     null
+    ]
+   ]
+  },
+  "falsewarn": [],
+  "raw": {
+   "po_number": "4700022816",
+   "po_date": "19. Jänner 2027",
+   "client_name": "Alpenwerk Tirolia AG",
+   "project_title": "Nachhaltigkeitsbericht nach CSRD",
+   "net_amount": "",
+   "vat_rate": "",
+   "gross_amount": "EUR 33.500,00",
+   "currency": "EUR",
+   "start_date": "1. Februar 2027",
+   "end_date": "31. Jänner 2028",
+   "payment_days": "30",
+   "milestones": [
+    {
+     "description": "50 %",
+     "date": "30. Juni 2027",
+     "amount": "50 %"
+    },
+    {
+     "description": "50 %",
+     "date": "31. Jänner 2028",
+     "amount": "50 %"
+    }
+   ]
+  },
+  "warnings": {
+   "po_date": "The reader returned “19. Jänner 2027”, which is not a valid value.",
+   "contract": "Not found in the PDF. Please enter it.",
+   "end_date": "The reader returned “31. Jänner 2028”, which is not a valid value.",
+   "milestones": "Some payments could not be matched with the PDF."
+  },
+  "chars": 612,
+  "sec": 19.5,
+  "prompt_eval_count": 617,
+  "eval_count": 230,
+  "done_reason": "stop"
+ },
+ "N07_gross_only.pdf": {
+  "right": 9,
+  "silent": {},
+  "warned": {},
+  "falsewarn": [
+   "contract"
+  ],
+  "raw": {
+   "po_number": "2027-11",
+   "po_date": "14.04.2027",
+   "client_name": "Sportverein Grünau 1921 e.V.",
+   "project_title": "Vereinsentwicklung 2030",
+   "net_amount": "",
+   "vat_rate": "",
+   "gross_amount": "21.420,00 €",
+   "currency": "€",
+   "start_date": "01.05.2027",
+   "end_date": "31.10.2027",
+   "payment_days": "14",
+   "milestones": [
+    {
+     "description": "Anzahlung",
+     "date": "01.05.2027",
+     "amount": "5.000,00 €"
+    },
+    {
+     "description": "Rest",
+     "date": "31.10.2027",
+     "amount": "16.420,00 €"
+    }
+   ]
+  },
+  "warnings": {
+   "contract": "Not found in the PDF. Please enter it."
+  },
+  "chars": 580,
+  "sec": 20.9,
+  "prompt_eval_count": 614,
+  "eval_count": 245,
+  "done_reason": "stop"
+ },
+ "N08_calendar_weeks.pdf": {
+  "right": 6,
+  "silent": {},
+  "warned": {
+   "start_date": "",
+   "end_date": "",
+   "milestones": [
+    [
+     "",
+     1260000
+    ],
+    [
+     "",
+     1990000
+    ]
+   ]
+  },
+  "falsewarn": [],
+  "raw": {
+   "po_number": "45-118-27",
+   "po_date": "15.03.2027",
+   "client_name": "Brückner Kunststofftechnik GmbH",
+   "project_title": "Rüstzeitoptimierung SMED",
+   "net_amount": "32.500,00",
+   "vat_rate": "19,0",
+   "gross_amount": "38.675,00",
+   "currency": "EUR",
+   "start_date": "",
+   "end_date": "",
+   "payment_days": "30",
+   "milestones": [
+    {
+     "description": "Analyse",
+     "date": "Ende KW 20/2027",
+     "amount": "12.600,00"
+    },
+    {
+     "description": "Workshops",
+     "date": "Ende KW 39/2027",
+     "amount": "19.900,00"
+    }
+   ]
+  },
+  "warnings": {
+   "start_date": "Not found in the PDF. Please enter it.",
+   "end_date": "Not found in the PDF. Please enter it.",
+   "milestones": "Some payments could not be matched with the PDF."
+  },
+  "chars": 537,
+  "sec": 19.7,
+  "prompt_eval_count": 619,
+  "eval_count": 232,
+  "done_reason": "stop"
+ },
+ "N09_quarters.pdf": {
+  "right": 6,
+  "silent": {},
+  "warned": {
+   "start_date": "",
+   "end_date": "",
+   "milestones": [
+    [
+     "",
+     3820000
+    ],
+    [
+     "",
+     3820000
+    ]
+   ]
+  },
+  "falsewarn": [],
+  "raw": {
+   "po_number": "WB/27/0455",
+   "po_date": "9 March 2027",
+   "client_name": "Westfjord Biotech Ltd",
+   "project_title": "Quality Management Upgrade",
+   "net_amount": "€ 76,400.00",
+   "vat_rate": "19%",
+   "gross_amount": "€ 90,916.00",
+   "currency": "EUR",
+   "start_date": "Q2 2027",
+   "end_date": "Q4 2027",
+   "payment_days": "30",
+   "milestones": [
+    {
+     "description": "at the end of Q2 2027",
+     "date": "Q2 2027",
+     "amount": "€ 38,200.00"
+    },
+    {
+     "description": "at the end of Q4 2027",
+     "date": "Q4 2027",
+     "amount": "€ 38,200.00"
+    }
+   ]
+  },
+  "warnings": {
+   "start_date": "The reader returned “Q2 2027”, which is not a valid value.",
+   "end_date": "The reader returned “Q4 2027”, which is not a valid value.",
+   "milestones": "Some payments could not be matched with the PDF."
+  },
+  "chars": 446,
+  "sec": 20.5,
+  "prompt_eval_count": 552,
+  "eval_count": 256,
+  "done_reason": "stop"
+ },
+ "N10_month_names.pdf": {
+  "right": 6,
+  "silent": {},
+  "warned": {
+   "start_date": "",
+   "end_date": "",
+   "payment_days": ""
+  },
+  "falsewarn": [
+   "po_date"
+  ],
+  "raw": {
+   "po_number": "SLM-Dig-27/4",
+   "po_date": "im Februar 2027",
+   "client_name": "Stiftung Lernwerk Musterland",
+   "project_title": "Digitalstrategie für Bildungsträger",
+   "net_amount": "28.000 Euro",
+   "vat_rate": "19",
+   "gross_amount": "33.320 Euro",
+   "currency": "Euro",
+   "start_date": "März 2027",
+   "end_date": "Oktober 2027",
+   "payment_days": "",
+   "milestones": []
+  },
+  "warnings": {
+   "po_date": "The reader returned “im Februar 2027”, which is not a valid value.",
+   "start_date": "The reader returned “März 2027”, which is not a valid value.",
+   "end_date": "The reader returned “Oktober 2027”, which is not a valid value.",
+   "payment_days": "Not found in the PDF. If it stays empty, 30 days are used."
+  },
+  "chars": 483,
+  "sec": 12.9,
+  "prompt_eval_count": 531,
+  "eval_count": 152,
+  "done_reason": "stop"
+ },
+ "N11_thin_spaces.pdf": {
+  "right": 9,
+  "silent": {},
+  "warned": {},
+  "falsewarn": [
+   "contract"
+  ],
+  "raw": {
+   "po_number": "OH-900412",
+   "po_date": "26.05.2027",
+   "client_name": "Optronik Hellersdorf AG",
+   "project_title": "Reifegradmodell Produktion",
+   "net_amount": "128750,00 €",
+   "vat_rate": "19",
+   "gross_amount": "153212,50 €",
+   "currency": "€",
+   "start_date": "14.06.2027",
+   "end_date": "30.06.2028",
+   "payment_days": "60",
+   "milestones": [
+    {
+     "description": "64 375,00 €",
+     "date": "31.12.2027",
+     "amount": "64 375,00 €"
+    },
+    {
+     "description": "64 375,00 €",
+     "date": "30.06.2028",
+     "amount": "64 375,00 €"
+    }
+   ]
+  },
+  "warnings": {
+   "contract": "This value does not appear in the PDF. The reader may have made it up."
+  },
+  "chars": 558,
+  "sec": 22.5,
+  "prompt_eval_count": 654,
+  "eval_count": 269,
+  "done_reason": "stop"
+ },
+ "N12_many_references.pdf": {
+  "right": 8,
+  "silent": {
+   "client": "Silberquarz Holding Einkauf GmbH"
+  },
+  "warned": {},
+  "falsewarn": [],
+  "raw": {
+   "po_number": "4501993327",
+   "po_date": "12.04.2027",
+   "client_name": "Silberquarz Holding Einkauf GmbH",
+   "project_title": "Energieeffizienz Brennöfen",
+   "net_amount": "54.000,00",
+   "vat_rate": "19",
+   "gross_amount": "64.260,00",
+   "currency": "EUR",
+   "start_date": "19.04.2027",
+   "end_date": "18.02.2028",
+   "payment_days": "45",
+   "milestones": []
+  },
+  "warnings": {},
+  "chars": 929,
+  "sec": 16.6,
+  "prompt_eval_count": 808,
+  "eval_count": 168,
+  "done_reason": "stop"
+ },
+ "N13_long_total_after_cap.pdf": {
+  "right": 5,
+  "silent": {
+   "contract": 4000000,
+   "end_date": "2027-12-31",
+   "milestones": []
+  },
+  "warned": {
+   "payment_days": ""
+  },
+  "falsewarn": [
+   "title"
+  ],
+  "raw": {
+   "po_number": "DLE-27-60031",
+   "po_date": "03.05.2027",
+   "client_name": "Donaulicht Energie AG",
+   "project_title": "Netzleitstellen-Migration",
+   "net_amount": "40.000,00 €",
+   "vat_rate": "",
+   "gross_amount": "",
+   "currency": "EUR",
+   "start_date": "01.06.2027",
+   "end_date": "31.12.2027",
+   "payment_days": "",
+   "milestones": []
+  },
+  "warnings": {
+   "payment_days": "Not found in the PDF. If it stays empty, 30 days are used.",
+   "title": "The PDF is very long. Only the first part was read."
+  },
+  "chars": 21017,
+  "sec": 92.0,
+  "prompt_eval_count": 7334,
+  "eval_count": 147,
+  "done_reason": "stop"
+ },
+ "N14_ratecard_over_ctx.pdf": {
+  "right": 0,
+  "silent": {
+   "po_date": "2028-01-01",
+   "start_date": "2028-01-01"
+  },
+  "warned": {
+   "po_number": "PO-2028-001",
+   "client": "Test Client GmbH",
+   "title": "Project Alpha",
+   "contract": null,
+   "end_date": "2028-12-31",
+   "payment_days": "",
+   "milestones": [
+    [
+     "2028-01-01",
+     null
+    ],
+    [
+     "2028-06-01",
+     null
+    ]
+   ]
+  },
+  "falsewarn": [],
+  "raw": {
+   "po_number": "PO-2028-001",
+   "po_date": "2028-01-01",
+   "client_name": "Test Client GmbH",
+   "project_title": "Project Alpha",
+   "net_amount": "/",
+   "vat_rate": "/",
+   "gross_amount": "/",
+   "currency": "EUR",
+   "start_date": "2028-01-01",
+   "end_date": "2028-12-31",
+   "payment_days": "/",
+   "milestones": [
+    {
+     "description": "Milestone 1",
+     "date": "2028-01-01",
+     "amount": "/"
+    },
+    {
+     "description": "Milestone 2",
+     "date": "2028-06-01",
+     "amount": "/"
+    }
+   ]
+  },
+  "warnings": {
+   "po_number": "This value does not appear in the PDF. The reader may have made it up.",
+   "client": "This value does not appear in the PDF. The reader may have made it up.",
+   "title": "This value does not appear in the PDF. The reader may have made it up.",
+   "contract": "The reader returned “/”, which is not a valid value.",
+   "end_date": "This value does not appear in the PDF. The reader may have made it up.",
+   "payment_days": "The reader returned “/”, which is not a valid value.",
+   "milestones": "Some payments could not be matched with the PDF."
+  },
+  "chars": 17517,
+  "sec": 105.3,
+  "prompt_eval_count": 8192,
+  "eval_count": 215,
+  "done_reason": "stop"
+ },
+ "N15_logo_client.pdf": {
+  "right": 8,
+  "silent": {
+   "client": "Spedition Ackermann Logistik GmbH"
+  },
+  "warned": {},
+  "falsewarn": [],
+  "raw": {
+   "po_number": "B-27/30988",
+   "po_date": "01.09.2027",
+   "client_name": "Spedition Ackermann Logistik GmbH",
+   "project_title": "Lieferantenaudit Glasrohlinge",
+   "net_amount": "18.750,00 €",
+   "vat_rate": "19",
+   "gross_amount": "22.312,50 €",
+   "currency": "€",
+   "start_date": "20.09.2027",
+   "end_date": "31.03.2028",
+   "payment_days": "30",
+   "milestones": []
+  },
+  "warnings": {},
+  "chars": 550,
+  "sec": 15.5,
+  "prompt_eval_count": 599,
+  "eval_count": 167,
+  "done_reason": "stop"
+ },
+ "N16_wrapped_table.pdf": {
+  "right": 5,
+  "silent": {
+   "po_number": "2027-00771",
+   "title": "Konsolidierung der Schadensbearbeitung",
+   "milestones": [
+    [
+     "2027-11-01",
+     3120000
+    ],
+    [
+     "2028-03-01",
+     4480000
+    ]
+   ]
+  },
+  "warned": {
+   "po_date": ""
+  },
+  "falsewarn": [],
+  "raw": {
+   "po_number": "2027-00771",
+   "po_date": "2027",
+   "client_name": "Versicherungskammer Musterwald Anstalt des öffentlichen Rechts",
+   "project_title": "Konsolidierung der Schadensbearbeitung",
+   "net_amount": "76.000,00 €",
+   "vat_rate": "19",
+   "gross_amount": "90.440,00 €",
+   "currency": "€",
+   "start_date": "01.11.2027",
+   "end_date": "31.08.2028",
+   "payment_days": "30",
+   "milestones": [
+    {
+     "description": "Ist-Aufnahme in vier Regionaldirektionen einschließlich Interviews mit Fachabteilungen",
+     "date": "01.11.2027",
+     "amount": "31.200,00 €"
+    },
+    {
+     "description": "Soll-Konzept und Aktenplan, Abstimmung mit Personalrat",
+     "date": "01.03.2028",
+     "amount": "44.800,00 €"
+    }
+   ]
+  },
+  "warnings": {
+   "po_date": "The reader returned “2027”, which is not a valid value."
+  },
+  "chars": 765,
+  "sec": 20.3,
+  "prompt_eval_count": 682,
+  "eval_count": 295,
+  "done_reason": "stop"
+ },
+ "N17_usd_us_dates.pdf": {
+  "right": 4,
+  "silent": {
+   "po_date": "2027-04-03",
+   "start_date": "2027-05-04",
+   "end_date": "2027-08-10"
+  },
+  "warned": {
+   "contract": null,
+   "milestones": [
+    [
+     "2027-07-06",
+     null
+    ],
+    [
+     "2027-08-10",
+     null
+    ]
+   ]
+  },
+  "falsewarn": [],
+  "raw": {
+   "po_number": "PSD-009914",
+   "po_date": "03/04/2027",
+   "client_name": "Palmetto Sample Devices Inc.",
+   "project_title": "EU Market Entry Study",
+   "net_amount": "$88,000.00",
+   "vat_rate": "",
+   "gross_amount": "$88,000.00",
+   "currency": "USD",
+   "start_date": "04/05/2027",
+   "end_date": "10/08/2027",
+   "payment_days": "45",
+   "milestones": [
+    {
+     "description": "$38,000.00",
+     "date": "06/07/2027",
+     "amount": "$38,000.00"
+    },
+    {
+     "description": "$50,000.00",
+     "date": "10/08/2027",
+     "amount": "$50,000.00"
+    }
+   ]
+  },
+  "warnings": {
+   "contract": "The reader returned “$88,000.00”, which is not a valid value.",
+   "milestones": "Some payments could not be matched with the PDF."
+  },
+  "chars": 499,
+  "sec": 17.3,
+  "prompt_eval_count": 559,
+  "eval_count": 256,
+  "done_reason": "stop"
+ },
+ "N18_missing_dates_misleading.pdf": {
+  "right": 8,
+  "silent": {
+   "po_date": "2027-04-06"
+  },
+  "warned": {},
+  "falsewarn": [
+   "start_date",
+   "end_date",
+   "payment_days"
+  ],
+  "raw": {
+   "po_number": "AK-3307",
+   "po_date": "06.04.2027",
+   "client_name": "Autohaus Kranzler GmbH & Co. KG",
+   "project_title": "CRM-Auswahl Werkstatt",
+   "net_amount": "26.500,00 €",
+   "vat_rate": "19",
+   "gross_amount": "31.535,00 €",
+   "currency": "€",
+   "start_date": "",
+   "end_date": "",
+   "payment_days": "",
+   "milestones": []
+  },
+  "warnings": {
+   "start_date": "Not found in the PDF. Please enter it.",
+   "end_date": "Not found in the PDF. Please enter it.",
+   "payment_days": "Not found in the PDF. If it stays empty, 30 days are used."
+  },
+  "chars": 681,
+  "sec": 10.5,
+  "prompt_eval_count": 626,
+  "eval_count": 138,
+  "done_reason": "stop"
+ }
+}

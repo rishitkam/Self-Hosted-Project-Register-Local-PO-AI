@@ -1,0 +1,35 @@
+{% import 'macros.html' as ui with context %}<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ _('Project Register') }}{% endblock %}</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<a class="skiplink" href="#main">{{ _('Skip to content') }}</a>
+{% if user %}
+<header class="top">
+  <a class="brand" href="/">{{ _('Project Register') }}</a>
+  <nav aria-label="{{ _('Main') }}">
+    {% set links = [('/projects', _('Projects')), ('/invoices', _('Invoices')), ('/po', _('Purchase orders'))] %}
+    {% if user.role == 'admin' %}{% set links = links + [('/import', _('Excel import')), ('/log', _('Change log')), ('/prompt', _('Prompt')), ('/settings', _('Settings')), ('/users', _('Users'))] %}{% endif %}
+    {% for url, label in links %}<a href="{{ url }}"{% if path.startswith(url) %} aria-current="page"{% endif %}>{{ label }}{% if url == '/invoices' and overdue_count %} <span class="badge"><span class="visually-hidden">, </span>{{ overdue_count }}<span class="visually-hidden"> {{ _('overdue') }}</span></span>{% endif %}</a>{% endfor %}
+  </nav>
+  <div class="me">
+    <a href="/password" title="{{ _('Change password') }}">{{ user.full_name }}</a><span class="role">{{ _('Admin' if user.role == 'admin' else 'PM') }}</span>
+    {# Not on a form that came back with errors: opening the page again would lose what was typed. #}
+    {% if request.method == 'GET' %}{{ ui.language_switch(csrf, here) }}{% endif %}
+    <form method="post" action="/logout">{{ ui.token(csrf) }}<button class="link">{{ _('Sign out') }}</button></form>
+  </div>
+</header>
+{% endif %}
+{% if demo %}<p class="demo">{{ _('Demo system. All companies, people and amounts are invented.') }}</p>{% endif %}
+<main id="main">
+  {% if flash %}<p class="flash {{ flash[0] }}" role="status">{{ _(flash[1]) }}</p>{% endif %}
+  {% block main %}{% endblock %}
+</main>
+</body>
+</html>

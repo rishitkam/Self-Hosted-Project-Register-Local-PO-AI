@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block title %}{{ _('Sign in') }}, {{ _('Project Register') }}{% endblock %}
+{% block main %}
+<section class="login">
+  <p class="pno big" aria-hidden="true">YY.PP.NNN</p>
+  <h1>{{ _('Project Register') }}</h1>
+  <form method="post" action="/login" class="card">
+    {{ ui.token(csrf) }}
+    {{ ui.error(errors, 'form') }}
+    {% if empty %}<p class="notice">{{ _('There are no users yet. Run manage.py demo or manage.py create-admin on the server.') }}</p>{% endif %}
+    {{ ui.field(errors, 'username', 'Username', username, required=true, attrs='autocomplete="username" autofocus') }}
+    {{ ui.field(errors, 'password', 'Password', '', 'password', true, attrs='autocomplete="current-password"') }}
+    <button class="primary">{{ _('Sign in') }}</button>
+  </form>
+  {{ ui.language_switch(csrf, '/login') }}
+</section>
+{% endblock %}

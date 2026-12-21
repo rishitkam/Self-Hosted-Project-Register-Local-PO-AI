@@ -1,0 +1,69 @@
+{% extends 'base.html' %}{% block title %}{{ _('Check {}').format(d.filename) }}{% endblock %}
+{% macro check(key, label, type='text', attrs='') %}
+{% set w = r.warnings[key] %}{% set place = r.places[key] %}
+<div class="field{{ ' warned' if w }}"{% if place %} data-page="{{ place.page }}" data-x="{{ place.x }}" data-y="{{ place.y }}" data-w="{{ place.w }}" data-h="{{ place.h }}"{% endif %}>
+  <label for="{{ key }}">{{ _(label) }}</label>
+  <input id="{{ key }}" name="{{ key }}" type="{{ type }}" value="{{ values[key] or '' }}" {{ attrs|safe }}{% if errors[key] %} aria-invalid="true"{% endif %}{% if w %} aria-describedby="{{ key }}-warning"{% endif %}>
+  {% if w %}<p class="warning" id="{{ key }}-warning">{{ _('Check') }}: {{ _(w) }}</p>
+  <label class="check"><input type="checkbox" name="ack_{{ key }}" value="1"{{ ' checked' if values['ack_' ~ key] }}> {{ _('I checked this value') }}</label>{{ ui.error(errors, 'ack_' ~ key) }}{% endif %}
+  {{ ui.error(errors, key) }}
+</div>
+{% endmacro %}
+{% block main %}
+<div class="head"><div><h1>{{ _('Check purchase order' if d.status == 'pending' else 'Purchase order') }}</h1>
+<p>{{ d.filename }}, {{ _('read with {} in {} s').format(d.model or _('the offline rules'), '%.1f'|format(d.duration_ms / 1000)|replace('.', ',' if lang == 'de' else '.')) }}{% if d.prompt_version %}, {{ _('prompt version {}').format(d.prompt_version) }}{% endif %}</p></div>
+{% if d.status == 'pending' %}<form class="reread" method="post" action="/po/{{ d.id }}/reread" data-busy="{{ _('Reading the PDF again.') }}">{{ ui.token(csrf) }}<label for="reader">{{ _('Read again with') }}</label>{{ ui.reader_select(readers) }}<button>{{ _('Read again') }}</button></form>{% endif %}</div>
+{% if d.notice %}<p class="flash error">{{ _(d.notice) }}</p>{% endif %}
+{% if r.hidden %}<p class="flash error">{{ _('This PDF contains text that a person cannot see, or text printed over other text. Hidden text was not given to the reader. Please be careful with this order. Found: “{}”').format(r.hidden) }}</p>{% endif %}
+{% if r.extras %}<p class="notice">{{ _('This PDF contains comments or form fields. The reader does not read them, so please check them yourself.') }}</p>{% endif %}
+{% if r.text|length > 12000 %}<p class="notice">{{ _('This order is very long. An AI reader gets only its beginning and end. The checks use the whole text.') }}</p>{% endif %}
+{% if twin and d.status == 'pending' %}<p class="flash error">{{ _('This exact PDF was already saved to project {}.').format(twin) }}</p>{% endif %}
+
+<div class="review">
+<div class="pdf" tabindex="0" role="region" aria-label="{{ _('PDF pages') }}">
+  {% for n in range(1, r.page_count + 1) %}<div class="sheet" id="page-{{ n }}"><img src="/po/{{ d.id }}/page/{{ n }}.png" alt="{{ _('Page {} of the purchase order').format(n) }}"></div>{% endfor %}
+  <p><a href="/po/{{ d.id }}/file.pdf">{{ _('Download PDF') }}</a></p>
+  <details><summary>{{ _('Text as the reader sees it') }}</summary><pre>{{ r.text }}</pre></details>
+</div>
+
+{% if d.status == 'pending' %}
+<form method="post" action="/po/{{ d.id }}/confirm" class="card" id="confirm">{{ ui.token(csrf) }}
+  <p class="hint">{{ _('Click into a field to see where its value is in the PDF.') }}{% if r.warnings %} <strong>{{ _('1 point needs your attention.') if r.warnings|length == 1 else _('{} points need your attention.').format(r.warnings|length) }}</strong>{% endif %}</p>
+  {% if errors %}<p class="flash error" role="alert">{{ _('Not saved yet. Please look at the marked fields.') }}</p>{% endif %}
+  <div class="grid">
+    <div class="wide">{{ check('client', 'Client') }}</div>
+    <div class="wide">{{ check('title', 'Project title') }}</div>
+    {{ check('po_number', 'PO number') }}{{ check('po_date', 'PO date', 'date') }}
+    {{ check('contract', 'Contract value, net, in €', attrs='inputmode="decimal"') }}{{ check('payment_days', 'Payment terms in days', 'number', 'min="0" max="365"') }}
+    {{ check('start_date', 'Start', 'date') }}{{ check('end_date', 'End', 'date') }}
+  </div>
+  <h2>{{ _('Payment schedule') }}</h2>
+  {% if r.warnings.milestones %}<p class="warning">{{ _('Check') }}: {{ _(r.warnings.milestones) }}</p>{% endif %}
+  {% if r.warnings.milestones or errors.ack_milestones %}<label class="check"><input type="checkbox" name="ack_milestones" value="1"{{ ' checked' if values['ack_milestones'] }}> {{ _('I checked the payments') }}</label>{% endif %}
+  {{ ui.error(errors, 'ack_milestones') }}{{ ui.error(errors, 'milestones') }}
+  {% if not r.milestones %}<p class="hint">{{ _('No payment schedule was found in the PDF. Add the payments here or later in the project.') }}</p>{% endif %}
+  <table class="inputs"><thead><tr><th scope="col">{{ _('Payment') }}</th><th scope="col">{{ _('Planned for') }}</th><th scope="col" class="num">{{ _('Amount, net, €') }}</th></tr></thead><tbody>
+  {% for m in milestones + [{}] %}<tr><td><input name="m_description" value="{{ m.description or '' }}" aria-label="{{ _('Payment') }}"{% if not m %} placeholder="{{ _('Add a payment') }}"{% endif %}></td><td><input type="date" name="m_date" value="{{ m.planned_date or '' }}" aria-label="{{ _('Planned for') }}"></td><td class="num"><input class="num" name="m_amount" value="{{ m.amount or '' }}" inputmode="decimal" aria-label="{{ _('Amount') }}">{% if m.note %}<p class="hint">{{ _(m.note) }}</p>{% endif %}</td></tr>{% endfor %}
+  </tbody></table>
+
+  <h2>{{ _('Save to') }}</h2>
+  <div class="field"><label for="target">{{ _('Project') }}</label><select id="target" name="target"><option value="">{{ _('A new project') }}</option>{% for p in projects %}<option value="{{ p.project_no }}"{{ ' selected' if values['target'] == p.project_no }}>{{ p.project_no }} {{ p.title }}</option>{% endfor %}</select>{% if errors.target %}{{ ui.error(errors, 'target') }}<label class="check"><input type="checkbox" name="ack_target" value="1"> {{ _('Save to this project anyway') }}</label>{% endif %}</div>
+  <div id="new-project" class="grid">
+    <div class="field"><label for="area_code">{{ _('Practice area') }}</label><select id="area_code" name="area_code"><option value="">{{ _('Choose') }}</option>{% for a in areas %}<option value="{{ a.code }}"{{ ' selected' if values['area_code'] == a.code }}>{{ a.code }} {{ a.name }}</option>{% endfor %}</select>{{ ui.error(errors, 'area_code') }}</div>
+    {% if user.role == 'admin' %}<div class="field"><label for="pm_id">{{ _('Project manager') }}</label><select id="pm_id" name="pm_id">{% for u in people %}<option value="{{ u.id }}"{{ ' selected' if values['pm_id']|string == u.id|string }}>{{ u.full_name }}</option>{% endfor %}</select>{{ ui.error(errors, 'pm_id') }}</div>{% endif %}
+    <label class="check wide"><input type="checkbox" name="split" value="1"{{ ' checked' if not errors or values['split'] }}> {{ _('Create yearly budgets, split by the number of months in each year') }}</label>
+  </div>
+  <div id="existing-project"><label class="check"><input type="checkbox" name="add_value" value="1"{{ ' checked' if not errors or values['add_value'] }}> {{ _('Add the value of this order to the contract value') }}</label><p class="hint">{{ _('The order and its payments are added. Title and period of the project stay as they are. Please adjust the yearly budget afterwards.') }}</p></div>
+
+  {% for key in DOCUMENT if r.warnings[key] %}<p class="warning">{{ _('Check') }}: {{ _(r.warnings[key]) }}</p><label class="check"><input type="checkbox" name="ack_{{ key }}" value="1"{{ ' checked' if values['ack_' ~ key] }}> {{ _('I have seen this') }}</label>{{ ui.error(errors, 'ack_' ~ key) }}{% endfor %}
+  <label class="check strong"><input type="checkbox" name="checked" value="1" required> {{ _('I compared these values with the PDF') }}</label>{{ ui.error(errors, 'checked') }}
+  <div class="actions"><button class="primary">{{ _('Confirm and save') }}</button><button class="link danger" form="reject">{{ _('Reject') }}</button></div>
+</form>
+<form method="post" action="/po/{{ d.id }}/reject" id="reject" data-confirm="{{ _('Reject this purchase order? Nothing will be saved to the register.') }}">{{ ui.token(csrf) }}</form>
+{% else %}
+<div class="card"><p>{{ ui.chip(d.status, d.status|capitalize) }} {{ _('on {}').format(d.decided_at[:10]|day) }}{% if d.project_no %}, {{ _('saved to') }} <a href="/projects/{{ d.project_no }}">{{ ui.pno(d.project_no) }}</a>{% endif %}</p>
+  <dl class="facts">{% for key, label in LABELS.items() %}<div><dt>{{ _('{}, as read').format(_(label)) }}</dt><dd>{{ (r['values'][key]|day if key.endswith('_date') else r['values'][key]) or _('Not found') }}</dd></div>{% endfor %}</dl>
+  {% if changes %}<h2>{{ _('Corrected by hand') }}</h2><ul>{% for label, read, confirmed in changes %}<li>{{ _(label) }}: {{ _('{} changed to {}').format(read or _('empty'), confirmed or _('empty')) }}</li>{% endfor %}</ul>{% endif %}</div>
+{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% block title %}{{ _('Payment') }}, {{ p.project_no }}{% endblock %}
+{% block main %}
+<section class="medium"><p class="pno"><a href="/projects/{{ p.project_no }}">{{ p.project_no }}</a> {{ p.title }}</p>
+<h1>{{ _('Edit payment' if payment else 'Add payment') }}</h1>
+<form method="post" class="card grid">{{ ui.token(csrf) }}{% if payment %}<input type="hidden" name="version" value="{{ values['version'] }}">{% endif %}<div class="wide">{{ ui.error(errors, 'form') }}</div>
+  <div class="wide">{{ ui.field(errors, 'description', 'Description', values['description'], required=true, attrs='maxlength="200"') }}</div>
+  {{ ui.field(errors, 'amount', 'Amount, net, in €', values['amount'] if values['amount'] is defined else values['amount_cents']|amount, required=true, hint='For example 12.000,00', attrs='inputmode="decimal"') }}
+  {{ ui.field(errors, 'planned_date', 'Planned for', values['planned_date'], 'date', true) }}
+  <h2 class="wide">{{ _('Invoice') }}</h2>
+  {{ ui.field(errors, 'invoice_no', 'Invoice number', values['invoice_no'], attrs='maxlength="60"') }}
+  {{ ui.field(errors, 'invoice_date', 'Invoice date', values['invoice_date'], 'date') }}
+  {{ ui.field(errors, 'due_date', 'Due', values['due_date'], 'date', hint='Leave empty for %d days after the invoice date.'|format(p.payment_days)) }}
+  {{ ui.field(errors, 'received', 'Received so far, net, in €', values['received'] if values['received'] is defined else (values['received_cents'] or none)|amount, hint='Only if the client has paid a part.', attrs='inputmode="decimal"') }}
+  {{ ui.field(errors, 'paid_date', 'Paid on', values['paid_date'], 'date', hint='The day on which everything had arrived.') }}
+  <div class="wide actions"><button class="primary">{{ _('Save payment') }}</button><a href="/projects/{{ p.project_no }}#payments">{{ _('Cancel') }}</a></div>
+</form>
+{% if payment and not payment.invoice_no %}<form method="post" action="/payments/{{ payment.id }}/delete" data-confirm="{{ _('Remove this payment from the schedule?') }}">{{ ui.token(csrf) }}<button class="link danger">{{ _('Remove payment') }}</button></form>{% endif %}
+{% if payment and payment.invoice_no and not payment.received_cents and user.role == 'admin' %}<form method="post" action="/payments/{{ payment.id }}/cancel-invoice" class="card cancel">{{ ui.token(csrf) }}
+  {{ ui.field({}, 'reason', 'Reason for cancelling invoice ' ~ payment.invoice_no, required=true, hint='The payment can then be invoiced again under a new number. ' ~ payment.invoice_no ~ ' is never used again.', attrs='maxlength="200"') }}
+  <button class="danger">{{ _('Cancel invoice') }}</button></form>{% endif %}
+</section>
+{% endblock %}

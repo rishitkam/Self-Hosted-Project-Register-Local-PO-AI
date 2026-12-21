@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}{{ _('Prompt') }}, {{ _('Project Register') }}{% endblock %}
+{% block main %}
+<h1>{{ _('Prompt for the purchase order reader') }}</h1>
+<div class="columns"><form method="post" class="card">{{ ui.token(csrf) }}
+  <div class="field"><label for="system_text">{{ _('Instructions') }}</label><textarea id="system_text" name="system_text" rows="11" required>{{ values['system_text'] }}</textarea>{{ ui.error(errors, 'system_text') }}</div>
+  <div class="field"><label for="user_text">{{ _('Fields and document') }}</label><textarea id="user_text" name="user_text" rows="22" required aria-describedby="user-hint">{{ values['user_text'] }}</textarea><p class="hint" id="user-hint">{{ _('{} is replaced by the text of the PDF and {} by the name in the settings. Field names such as net_amount are fixed.').format(placeholder, '{company_name}') }}</p>{{ ui.error(errors, 'user_text') }}</div>
+  {{ ui.field(errors, 'note', 'What did you change?', '', attrs='maxlength="200"') }}
+  <button class="primary">{{ _('Save as new version') }}</button>
+</form>
+<section><h2>{{ _('Versions') }}</h2><ul class="versions">{% for v in versions %}<li{% if v.version == current.version %} class="shown"{% endif %}><p><a href="/prompt?version={{ v.version }}">{{ _('Version {}').format(v.version) }}</a>{% if v.active %} {{ ui.chip('active', 'In use') }}{% endif %}</p><p class="hint">{{ v.note or _('No note') }}<br>{{ v.created_by }}, {{ v.created_at[:10]|day }}</p>{% if not v.active %}<form method="post" action="/prompt/{{ v.version }}/activate">{{ ui.token(csrf) }}<button class="small">{{ _('Use this version') }}</button></form>{% endif %}</li>{% endfor %}</ul></section></div>
+{% endblock %}

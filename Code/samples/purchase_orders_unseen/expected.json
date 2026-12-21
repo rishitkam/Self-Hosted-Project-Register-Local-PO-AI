@@ -1,0 +1,285 @@
+{
+  "U01_DE_company.pdf": {
+    "po_number": "4500231876",
+    "po_date": "2027-01-18",
+    "client": "Ohlenwerth Fördertechnik GmbH",
+    "title": "Kennzahlensystem für die Fertigung",
+    "contract": 4248000,
+    "start_date": "2027-03-01",
+    "end_date": "2027-10-31",
+    "payment_days": "30",
+    "milestones": []
+  },
+  "U02_DE_municipality.pdf": {
+    "po_number": "10-2027-0046",
+    "po_date": "2027-02-22",
+    "client": "Stadt Ellernried",
+    "title": "Organisationsuntersuchung Bürgerservice",
+    "contract": 5890000,
+    "start_date": "2027-03-15",
+    "end_date": "2027-12-17",
+    "payment_days": "30",
+    "milestones": [
+      [
+        "2027-06-30",
+        2000000
+      ],
+      [
+        "2027-09-30",
+        2000000
+      ],
+      [
+        "2027-12-17",
+        1890000
+      ]
+    ]
+  },
+  "U03_EN_company.pdf": {
+    "po_number": "CMD-PO-20318",
+    "po_date": "2027-04-12",
+    "client": "Corvannis Medical Devices GmbH",
+    "title": "Supplier Qualification Programme",
+    "contract": 3120000,
+    "start_date": "2027-04-19",
+    "end_date": "2027-12-17",
+    "payment_days": "45",
+    "milestones": [
+      [
+        "2027-06-30",
+        1240000
+      ],
+      [
+        "2027-09-30",
+        940000
+      ],
+      [
+        "2027-12-17",
+        940000
+      ]
+    ]
+  },
+  "U04_DE_hospital.pdf": {
+    "po_number": "EK-27-00913",
+    "po_date": "2027-03-09",
+    "client": "Kreisklinik Dornwiesen gGmbH",
+    "title": "Notfallkonzept IT-Ausfall",
+    "contract": 2465000,
+    "start_date": "",
+    "end_date": "2027-10-29",
+    "payment_days": "21",
+    "milestones": []
+  },
+  "U05_DE_foundation.pdf": {
+    "po_number": "AKS 2027/18",
+    "po_date": "2027-04-06",
+    "client": "Adelheid-Kornblum-Stiftung",
+    "title": "Wirkungsmessung Klangwerkstatt",
+    "contract": 1960000,
+    "start_date": "2027-05-01",
+    "end_date": "2028-04-30",
+    "payment_days": "14",
+    "milestones": [
+      [
+        "2027-11-01",
+        980000
+      ],
+      [
+        "2028-04-30",
+        980000
+      ]
+    ]
+  },
+  "U06_DE_company.pdf": {
+    "po_number": "ZE-100-66207",
+    "po_date": "2027-05-24",
+    "client": "Hallerstedt Feinguss GmbH",
+    "title": "Einführung eines Ideenmanagements",
+    "contract": 4600000,
+    "start_date": "2027-06-21",
+    "end_date": "2028-02-28",
+    "payment_days": "45",
+    "milestones": [
+      [
+        "2027-09-30",
+        2300000
+      ],
+      [
+        "2028-02-28",
+        2300000
+      ]
+    ]
+  },
+  "U07_DE_university.pdf": {
+    "po_number": "THR-27/0388",
+    "po_date": "2027-05-11",
+    "client": "Technische Hochschule Rabenfels",
+    "title": "Evaluation Studierendenservice",
+    "contract": 1638000,
+    "start_date": "2027-06-01",
+    "end_date": "2027-11-30",
+    "payment_days": "30",
+    "milestones": []
+  },
+  "U08_EN_university.pdf": {
+    "po_number": "GUAS-2027-1142",
+    "po_date": "2027-06-07",
+    "client": "Grauwitz University of Applied Sciences",
+    "title": "Strategic Plan for International Partnerships",
+    "contract": 5460000,
+    "start_date": "2027-07-01",
+    "end_date": "2028-06-30",
+    "payment_days": "30",
+    "milestones": [
+      [
+        "2027-10-31",
+        1820000
+      ],
+      [
+        "2028-02-29",
+        1820000
+      ],
+      [
+        "2028-06-30",
+        1820000
+      ]
+    ]
+  },
+  "U09_DE_county.pdf": {
+    "po_number": "61-27-0093",
+    "po_date": "2027-06-15",
+    "client": "Landkreis Ostrauen",
+    "title": "Fortschreibung Nahverkehrsplan",
+    "contract": 12600000,
+    "start_date": "2027-07-01",
+    "end_date": "2029-12-31",
+    "payment_days": "30",
+    "milestones": [
+      [
+        "2027-11-15",
+        3600000
+      ],
+      [
+        "2028-11-15",
+        5400000
+      ],
+      [
+        "2029-11-15",
+        3600000
+      ]
+    ]
+  },
+  "U10_DE_company.pdf": {
+    "po_number": "2027/311",
+    "po_date": "2027-08-02",
+    "client": "Baugenossenschaft Eulengrund eG",
+    "title": "Digitalisierung der Mieterakten",
+    "contract": 3725000,
+    "start_date": "2027-08-16",
+    "end_date": "2028-06-30",
+    "payment_days": "14",
+    "milestones": [
+      [
+        "2027-11-30",
+        1200000
+      ],
+      [
+        "2028-02-29",
+        1200000
+      ],
+      [
+        "2028-06-30",
+        1325000
+      ]
+    ]
+  },
+  "U11_EN_company.pdf": {
+    "po_number": "TC/PUR/27-0654",
+    "po_date": "2027-08-26",
+    "client": "Tessaline Coatings GmbH",
+    "title": "Predictive Maintenance Roadmap",
+    "contract": 5450000,
+    "start_date": "2027-09-06",
+    "end_date": "2028-03-31",
+    "payment_days": "60",
+    "milestones": [
+      [
+        "2027-11-30",
+        2150000
+      ],
+      [
+        "2028-03-31",
+        3300000
+      ]
+    ]
+  },
+  "U12_DE_hospital.pdf": {
+    "po_number": "880417",
+    "po_date": "2027-09-14",
+    "client": "Krankenhaus Birkenhöh gGmbH",
+    "title": "Strategieentwicklung Ambulantes Zentrum",
+    "contract": 6005000,
+    "start_date": "2027-10-04",
+    "end_date": "2028-05-31",
+    "payment_days": "60",
+    "milestones": []
+  },
+  "U13_DE_company.pdf": {
+    "po_number": "WV-BE-270873",
+    "po_date": "2027-09-17",
+    "client": "Wendelkamp Verpackungen GmbH & Co. KG",
+    "title": "Materialflussplanung Halle 4",
+    "contract": 8800000,
+    "start_date": "2027-10-04",
+    "end_date": "2028-06-30",
+    "payment_days": "30",
+    "milestones": [
+      [
+        "2027-12-17",
+        2640000
+      ],
+      [
+        "2028-03-31",
+        3520000
+      ],
+      [
+        "2028-06-30",
+        2640000
+      ]
+    ]
+  },
+  "U14_EN_company.pdf": {
+    "po_number": "7100-55318",
+    "po_date": "2027-09-21",
+    "client": "Quillbrook Rail Components SE",
+    "title": "Harmonised Order-to-Cash Process",
+    "contract": 14850000,
+    "start_date": "2027-10-04",
+    "end_date": "2028-09-29",
+    "payment_days": "30",
+    "milestones": [
+      [
+        "2027-12-31",
+        4455000
+      ],
+      [
+        "2028-05-31",
+        5940000
+      ],
+      [
+        "2028-09-29",
+        4455000
+      ]
+    ]
+  },
+  "U15_DE_municipality.pdf": {
+    "po_number": "HW-2027-15",
+    "po_date": "2027-01-20",
+    "client": "Gemeinde Haselwarft",
+    "title": "Moderation Leitbildprozess",
+    "contract": 840000,
+    "start_date": "2027-02-22",
+    "end_date": "2027-07-30",
+    "payment_days": "",
+    "milestones": []
+  }
+}

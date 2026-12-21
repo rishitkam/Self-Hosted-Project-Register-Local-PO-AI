@@ -1,0 +1,285 @@
+{
+ "N01_framework_calloff.pdf": {
+  "po_number": "RV-2025-0308/07",
+  "po_date": "2027-02-08",
+  "client": "Nordwall Antriebstechnik GmbH",
+  "title": "Schulungsreihe Arbeitssicherheit",
+  "contract": 6200000,
+  "start_date": "2027-03-01",
+  "end_date": "2027-11-30",
+  "payment_days": "45",
+  "milestones": []
+ },
+ "N02_aenderungsbestellung.pdf": {
+  "po_number": "HKL-440917",
+  "po_date": "2027-05-17",
+  "client": "Hafenkontor Lüttmer SE",
+  "title": "Einführung Terminalsteuerung",
+  "contract": 9750000,
+  "start_date": "2027-02-01",
+  "end_date": "2028-03-31",
+  "payment_days": "14",
+  "milestones": [
+   [
+    "2027-06-30",
+    4200000
+   ],
+   [
+    "2027-12-31",
+    4200000
+   ],
+   [
+    "2028-03-31",
+    1350000
+   ]
+  ]
+ },
+ "N03_eventualpositionen.pdf": {
+  "po_number": "OL-2027-B-14",
+  "po_date": "2027-03-04",
+  "client": "Gemeinde Oberlinden",
+  "title": "Verkehrskonzept Ortskern",
+  "contract": 4160000,
+  "start_date": "2027-03-15",
+  "end_date": "2027-12-17",
+  "payment_days": "30",
+  "milestones": []
+ },
+ "N04_rabatt_skonto.pdf": {
+  "po_number": "KF 27-3381",
+  "po_date": "2027-02-22",
+  "client": "Kaltenbrunn Feinkost KG",
+  "title": "Prozessoptimierung Abfüllung",
+  "contract": 4600000,
+  "start_date": "2027-04-05",
+  "end_date": "2027-10-29",
+  "payment_days": "60",
+  "milestones": []
+ },
+ "N05_mixed_vat.pdf": {
+  "po_number": "VF-2027-0622",
+  "po_date": "2027-06-30",
+  "client": "Verlag Federkiel & Sohn GmbH",
+  "title": "Redaktionsleitfaden Barrierefreiheit",
+  "contract": 4220000,
+  "start_date": "2027-07-12",
+  "end_date": "2028-02-28",
+  "payment_days": "30",
+  "milestones": [
+   [
+    "2027-10-31",
+    2000000
+   ],
+   [
+    "2028-02-28",
+    2220000
+   ]
+  ]
+ },
+ "N06_reverse_charge.pdf": {
+  "po_number": "4700022816",
+  "po_date": "2027-01-19",
+  "client": "Alpenwerk Tirolia AG",
+  "title": "Nachhaltigkeitsbericht nach CSRD",
+  "contract": 3350000,
+  "start_date": "2027-02-01",
+  "end_date": "2028-01-31",
+  "payment_days": "30",
+  "milestones": [
+   [
+    "2027-06-30",
+    1675000
+   ],
+   [
+    "2028-01-31",
+    1675000
+   ]
+  ]
+ },
+ "N07_gross_only.pdf": {
+  "po_number": "2027-11",
+  "po_date": "2027-04-14",
+  "client": "Sportverein Grünau 1921 e.V.",
+  "title": "Vereinsentwicklung 2030",
+  "contract": null,
+  "start_date": "2027-05-01",
+  "end_date": "2027-10-31",
+  "payment_days": "14",
+  "milestones": [
+   [
+    "2027-05-01",
+    500000
+   ],
+   [
+    "2027-10-31",
+    1642000
+   ]
+  ]
+ },
+ "N08_calendar_weeks.pdf": {
+  "po_number": "45-118-27",
+  "po_date": "2027-03-15",
+  "client": "Brückner Kunststofftechnik GmbH",
+  "title": "Rüstzeitoptimierung SMED",
+  "contract": 3250000,
+  "start_date": "2027-04-05",
+  "end_date": "2027-10-03",
+  "payment_days": "30",
+  "milestones": [
+   [
+    "2027-05-23",
+    1260000
+   ],
+   [
+    "2027-10-03",
+    1990000
+   ]
+  ]
+ },
+ "N09_quarters.pdf": {
+  "po_number": "WB/27/0455",
+  "po_date": "2027-03-09",
+  "client": "Westfjord Biotech Ltd",
+  "title": "Quality Management Upgrade",
+  "contract": 7640000,
+  "start_date": "2027-04-01",
+  "end_date": "2027-12-31",
+  "payment_days": "30",
+  "milestones": [
+   [
+    "2027-06-30",
+    3820000
+   ],
+   [
+    "2027-12-31",
+    3820000
+   ]
+  ]
+ },
+ "N10_month_names.pdf": {
+  "po_number": "SLM-Dig-27/4",
+  "po_date": "",
+  "client": "Stiftung Lernwerk Musterland",
+  "title": "Digitalstrategie für Bildungsträger",
+  "contract": 2800000,
+  "start_date": "2027-03-01",
+  "end_date": "2027-10-31",
+  "payment_days": "0",
+  "milestones": []
+ },
+ "N11_thin_spaces.pdf": {
+  "po_number": "OH-900412",
+  "po_date": "2027-05-26",
+  "client": "Optronik Hellersdorf AG",
+  "title": "Reifegradmodell Produktion",
+  "contract": 12875000,
+  "start_date": "2027-06-14",
+  "end_date": "2028-06-30",
+  "payment_days": "60",
+  "milestones": [
+   [
+    "2027-12-31",
+    6437500
+   ],
+   [
+    "2028-06-30",
+    6437500
+   ]
+  ]
+ },
+ "N12_many_references.pdf": {
+  "po_number": "4501993327",
+  "po_date": "2027-04-12",
+  "client": "Silberquarz Keramik GmbH",
+  "title": "Energieeffizienz Brennöfen",
+  "contract": 5400000,
+  "start_date": "2027-04-19",
+  "end_date": "2028-02-18",
+  "payment_days": "45",
+  "milestones": []
+ },
+ "N13_long_total_after_cap.pdf": {
+  "po_number": "DLE-27-60031",
+  "po_date": "2027-05-03",
+  "client": "Donaulicht Energie AG",
+  "title": "Netzleitstellen-Migration",
+  "contract": 9500000,
+  "start_date": "2027-06-01",
+  "end_date": "2028-09-30",
+  "payment_days": "45",
+  "milestones": [
+   [
+    "2027-12-31",
+    4000000
+   ],
+   [
+    "2028-09-30",
+    5500000
+   ]
+  ]
+ },
+ "N14_ratecard_over_ctx.pdf": {
+  "po_number": "MT-2027-5508",
+  "po_date": "2027-06-14",
+  "client": "Mobilitas Ticketing GmbH",
+  "title": "Testbegleitung Ticketsystem",
+  "contract": 27720000,
+  "start_date": "2027-07-01",
+  "end_date": "2028-05-25",
+  "payment_days": "30",
+  "milestones": []
+ },
+ "N15_logo_client.pdf": {
+  "po_number": "B-27/30988",
+  "po_date": "2027-09-01",
+  "client": "Brennholt Optik AG",
+  "title": "Lieferantenaudit Glasrohlinge",
+  "contract": 1875000,
+  "start_date": "2027-09-20",
+  "end_date": "2028-03-31",
+  "payment_days": "30",
+  "milestones": []
+ },
+ "N16_wrapped_table.pdf": {
+  "po_number": "VKM-BE-2027-00771",
+  "po_date": "2027-10-18",
+  "client": "Versicherungskammer Musterwald Anstalt des öffentlichen Rechts",
+  "title": "Konsolidierung der Schadensbearbeitung und Einführung eines einheitlichen Aktenplans",
+  "contract": 7600000,
+  "start_date": "2027-11-01",
+  "end_date": "2028-08-31",
+  "payment_days": "30",
+  "milestones": []
+ },
+ "N17_usd_us_dates.pdf": {
+  "po_number": "PSD-009914",
+  "po_date": "2027-03-04",
+  "client": "Palmetto Sample Devices Inc.",
+  "title": "EU Market Entry Study",
+  "contract": 8800000,
+  "start_date": "2027-04-05",
+  "end_date": "2027-10-08",
+  "payment_days": "45",
+  "milestones": [
+   [
+    "2027-06-07",
+    3800000
+   ],
+   [
+    "2027-10-08",
+    5000000
+   ]
+  ]
+ },
+ "N18_missing_dates_misleading.pdf": {
+  "po_number": "AK-3307",
+  "po_date": "",
+  "client": "Autohaus Kranzler GmbH & Co. KG",
+  "title": "CRM-Auswahl Werkstatt",
+  "contract": 2650000,
+  "start_date": "",
+  "end_date": "",
+  "payment_days": "",
+  "milestones": []
+ }
+}

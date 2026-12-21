@@ -1,0 +1,67 @@
+{# These macros translate the labels, hints and messages that they get, so the pages pass the English text. #}
+{% macro token(csrf) %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+
+{% macro pno(number) %}<span class="pno">{{ number }}</span>{% endmacro %}
+
+{% macro chip(state, label) %}<span class="chip {{ state }}">{{ _(label) }}</span>{% endmacro %}
+
+{# Amount still to pay, only for invoices that were sent and are not paid. #}
+{% macro outstanding(y) %}{% if y.state in ('open', 'overdue') %}{{ y.outstanding_cents|eur }}{% endif %}{% endmacro %}
+
+{% macro payment_state(y, label) %}{{ chip(y.state, label) }}{% if y.days_overdue %} <span class="late nowrap">{{ y.days_overdue }} {{ _('day' if y.days_overdue == 1 else 'days') }}</span>{% endif %}{% if y.state != 'paid' and y.received_cents %} {{ chip('warning', 'Partly paid') }}{% endif %}{% if y.paid_date %} {{ y.paid_date|day }}{% endif %}{% endmacro %}
+
+{% macro pay_actions(y, csrf, today, is_admin, back={}) %}
+{% if y.state in ('open', 'overdue') %}<form method="post" action="/payments/{{ y.id }}/paid" class="pay">{{ token(csrf) }}{% for k, v in back.items() %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}<input type="date" name="paid_date" value="{{ today }}" min="{{ y.invoice_date }}" max="{{ today }}" required aria-label="{{ _('{} paid on').format(y.invoice_no) }}"><button class="small">{{ _('Mark as paid') }}</button></form>
+{% elif y.state == 'paid' and is_admin %}<form method="post" action="/payments/{{ y.id }}/unpaid" class="pay">{{ token(csrf) }}{% for k, v in back.items() %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}<button class="small" aria-label="{{ _('Undo paid for {}').format(y.invoice_no) }}">{{ _('Undo paid') }}</button></form>
+{% elif y.state in ('planned', 'to_invoice') %}<a class="button small" href="/payments/{{ y.id }}">{{ _('Enter invoice') }}</a>{% endif %}
+{% endmacro %}
+
+{% macro error(errors, name) %}{% if errors[name] %}<p class="error" id="{{ name }}-error">{{ _('Error') }}: {{ _(errors[name]) }}</p>{% endif %}{% endmacro %}
+
+{% macro field(errors, name, label, value='', type='text', required=false, hint='', attrs='') %}
+<div class="field">
+  <label for="{{ name }}">{{ _(label) }}{% if required %} <span aria-hidden="true">*</span>{% endif %}</label>
+  <input id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ value if value is not none else '' }}"
+    {%- if required %} required{% endif %}{% if errors[name] %} aria-invalid="true" aria-describedby="{{ name }}-error"
+    {%- elif hint %} aria-describedby="{{ name }}-hint"{% endif %} {{ attrs|safe }}>
+  {% if hint %}<p class="hint" id="{{ name }}-hint">{{ _(hint) }}</p>{% endif %}
+  {{ error(errors, name) }}
+</div>
+{% endmacro %}
+
+{# What people have typed stays as it is. Only these entries hold words of the app before and after the change. #}
+{% macro log_value(r, value) %}{{ _(value) if r.field in ('Status', 'Active', 'Role', 'Password', 'Warning accepted')
+  or not r.field and r.entity in ('purchase order', 'user', 'import', 'export', 'cleanup') else value }}{% endmacro %}
+
+{% macro log_table(rows, show_ref=true) %}
+<div class="table" tabindex="0" role="region" aria-label="{{ _('Change log') }}">
+<table class="log">
+  <thead><tr><th scope="col">{{ _('When') }}</th><th scope="col">{{ _('Who') }}</th>{% if show_ref %}<th scope="col">{{ _('Entry') }}</th>{% endif %}<th scope="col">{{ _('What') }}</th><th scope="col">{{ _('Before') }}</th><th scope="col">{{ _('After') }}</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <th scope="row" class="nowrap">{{ r.ts[:10]|day }} {{ r.ts[11:16] }}</th>
+      <td>{{ r.username }}</td>
+      {% if show_ref %}<td>{{ _(r.entity) }} <strong>{{ _(r.entity_ref) if r.entity in ('settings', 'prompt', 'cleanup') else r.entity_ref }}</strong></td>{% endif %}
+      <td>{% if r.field %}{{ _(r.field) }}{% if r.entity == "purchase order" and r.action == "corrected by hand" %}, {{ _('corrected while checking the PO') }}{% endif %}{% else %}{{ _(r.entity)|capitalize }} {{ _(r.action) }}{% endif %}{% if r.source != 'web' %} <span class="source">{{ _({'po': 'from PO', 'import': 'from Excel'}[r.source]) }}</span>{% endif %}</td>
+      <td class="old">{{ log_value(r, r.old_value) }}</td><td>{{ log_value(r, r.new_value) }}</td>
+    </tr>
+  {% else %}<tr><td colspan="6" class="empty">{{ _('No entries.') }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
+
+{% macro pages(url, filters, paging, back='Previous', on='Next') %}
+{% if paging.pages > 1 %}<nav class="pages" aria-label="{{ _('Pages') }}">{% if paging.page > 1 %}<a href="{{ url }}?{{ dict(filters, page=paging.page - 1)|urlencode }}">{{ _(back) }}</a>{% endif %} {{ _('Page {} of {}').format(paging.page, paging.pages) }} {% if paging.page < paging.pages %}<a href="{{ url }}?{{ dict(filters, page=paging.page + 1)|urlencode }}">{{ _(on) }}</a>{% endif %}</nav>{% endif %}
+{% endmacro %}
+
+{# The button carries the name of the other language. The app then opens the same page again. #}
+{% macro language_switch(csrf, here) %}
+<form method="post" action="/language">{{ token(csrf) }}<input type="hidden" name="back" value="{{ here }}">
+  {%- for code, name in LANGUAGES.items() if code != lang %}<button class="link" name="lang" value="{{ code }}" lang="{{ code }}">{{ name }}</button>{% endfor %}</form>
+{% endmacro %}
+
+{% macro reader_select(readers, id='reader') %}
+<select id="{{ id }}" name="reader">{% for value, label in readers %}<option value="{{ value }}">{{ _(label) }}{% if loop.first %}, {{ _('default') }}{% endif %}</option>{% endfor %}</select>
+{% endmacro %}

@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Self-Hosted Project Register and Local PO Reader: Technical Report</title>
+<style>
+@page { size: A4; margin: 16mm 18mm 16mm; @bottom-right { content: counter(page) " / " counter(pages); font: 8pt Arial; color: #5e6f75; } @bottom-left { content: "Rishit Kamboj, GIZ 2027, Challenge III"; font: 8pt Arial; color: #5e6f75; } }
+body { font: 10pt/1.36 Arial, sans-serif; color: #17262b; margin: 0; }
+h1 { font-size: 19pt; line-height: 1.2; margin: 0 0 4pt; color: #17424d; } .by { color: #53666d; margin: 0 0 12pt; }
+h2 { font-size: 12.5pt; color: #17424d; margin: 13pt 0 4pt; break-after: avoid; } p { margin: 0 0 6.5pt; } ul, ol { margin: 0 0 6.5pt; padding-left: 15pt; } li { margin-bottom: 2.5pt; }
+table { border-collapse: collapse; width: 100%; font-size: 9.2pt; margin: 4pt 0 8pt; break-inside: avoid; } th, td { text-align: left; padding: 3.2pt 6pt; border-bottom: .6pt solid #cfdadd; vertical-align: top; } th:first-child, td:first-child { min-width: 34mm; } th { background: #e3edf0; } .n { text-align: right; }
+figure { margin: 6pt 0 9pt; break-inside: avoid; } figcaption { font-size: 8.8pt; color: #53666d; margin-top: 3pt; } svg { width: 100%; height: auto; display: block; } img { width: 100%; border: .6pt solid #cfdadd; }
+code { font: 9.2pt Menlo, monospace; } svg text { font-family: Arial; fill: #17262b; }
+</style></head><body>
+<h1>Self-Hosted Project Register and Local Purchase-Order Reader</h1>
+<p class="by">Technical report, Challenge III. Rishit Kamboj, December 2026</p>
+
+<p>A German consulting company keeps its projects in an old vtiger CRM and in Excel lists. This prototype replaces the project part of that system with a small web app that runs on one computer in the office. It gives each project a number, plans budgets over several years, tracks invoices, and records every change. It also reads purchase orders (POs) with a language model that runs on the company's own hardware.</p>
+<p>The reader was tested on 15 orders that were kept apart until it was finished. With the model qwen3:4b, the app read @UNSEEN@ of 135 fields correctly. The model is an aid for typing, not a replacement for checking: no value reaches the register until a person has confirmed it.</p>
+
+<h2>1. Intranet architecture</h2>
+<figure><svg viewBox="0 0 720 232" role="img" aria-label="Browser, web app, database and model server inside the company network">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#53666d"/></marker></defs>
+<rect x="4" y="4" width="712" height="224" rx="10" fill="#f1f5f6" stroke="#9db0b6" stroke-dasharray="5 4"/><text x="18" y="24" font-size="11" style="fill:#53666d">Company network. Once installed, no internet connection is needed.</text>
+<g font-size="12"><rect x="22" y="84" width="118" height="62" rx="7" fill="#fff" stroke="#9db0b6"/><text x="81" y="111" text-anchor="middle" font-weight="bold">Browser</text><text x="81" y="128" text-anchor="middle" font-size="10.5">Admin or PM</text>
+<rect x="216" y="42" width="256" height="170" rx="7" fill="#fff" stroke="#17424d" stroke-width="1.6"/><text x="344" y="62" text-anchor="middle" font-weight="bold">Web app (Python, FastAPI)</text>
+<rect x="232" y="74" width="224" height="36" rx="5" fill="#e3edf0"/><text x="344" y="96" text-anchor="middle" font-size="11">Pages, login, roles, form tokens</text>
+<rect x="232" y="118" width="108" height="36" rx="5" fill="#e3edf0"/><text x="286" y="140" text-anchor="middle" font-size="11">Register rules</text>
+<rect x="348" y="118" width="108" height="36" rx="5" fill="#e3edf0"/><text x="402" y="140" text-anchor="middle" font-size="11">PO reader</text>
+<rect x="232" y="162" width="224" height="36" rx="5" fill="#e3edf0"/><text x="344" y="184" text-anchor="middle" font-size="11">Excel import and export</text>
+<rect x="556" y="46" width="142" height="66" rx="7" fill="#fff" stroke="#9db0b6"/><text x="627" y="74" text-anchor="middle" font-weight="bold">Model server</text><text x="627" y="92" text-anchor="middle" font-size="10.5">Ollama or similar</text>
+<rect x="556" y="142" width="142" height="66" rx="7" fill="#fff" stroke="#9db0b6"/><text x="627" y="170" text-anchor="middle" font-weight="bold">SQLite and PDFs</text><text x="627" y="188" text-anchor="middle" font-size="10.5">one file, one folder</text></g>
+<g stroke="#53666d" stroke-width="1.3" fill="none"><path d="M140 115H213" marker-end="url(#a)" marker-start="url(#a)"/><path d="M472 79H553" marker-end="url(#a)" marker-start="url(#a)"/><path d="M472 175H553" marker-end="url(#a)" marker-start="url(#a)"/></g>
+<g font-size="10" text-anchor="middle"><text x="177" y="107">HTTP(S)</text><text x="513" y="71">PDF text</text><text x="513" y="167">SQL</text></g></svg>
+<figcaption>Figure 1. All parts run on one machine, or on two if the model gets its own computer.</figcaption></figure>
+<p>The app is one Python process that builds HTML pages on the server. It loads no fonts or scripts from outside. Reading an order takes about half a minute, so it runs in the background, one order at a time, while people keep working. After a restart, waiting orders are read again. One command backs up the database and the PDFs.</p>
+<table><tr><th>Decision</th><th>Rejected</th><th>Reason, and when it would change</th></tr>
+<tr><td>Own small app</td><td>Upgrading vtiger</td><td>The brief asks for a replacement. vtiger stays better if contacts, quotes and tickets are needed too</td></tr>
+<tr><td>SQLite</td><td>PostgreSQL</td><td>Few people write at the same time, and no database server has to be maintained. With several app servers, PostgreSQL is needed</td></tr>
+<tr><td>Pages built on the server</td><td>JavaScript framework</td><td>The app consists of forms and tables. Live editing by several people would need a framework</td></tr>
+<tr><td>Local model</td><td>Cloud service</td><td>Orders contain confidential data. A cloud model may read better; this was not measured</td></tr>
+<tr><td>Model copies, code converts</td><td>Model returns finished numbers and dates</td><td>Small models make mistakes with numbers, and a conversion in code can be tested</td></tr>
+<tr><td>Refuse scans</td><td>Text recognition (OCR)</td><td>OCR adds reading errors of its own. It is the next step if many orders arrive as scans</td></tr></table>
+
+<h2>2. Data model</h2>
+<figure><svg style="width:86%;margin:0 auto" viewBox="0 0 720 262" role="img" aria-label="Tables and their relations">
+<g font-size="10.5"><g fill="#fff" stroke="#9db0b6"><rect x="6" y="12" width="150" height="52" rx="6"/><rect x="6" y="102" width="150" height="52" rx="6"/><rect x="6" y="186" width="150" height="58" rx="6"/><rect x="254" y="60" width="198" height="142" rx="6" stroke="#17424d" stroke-width="1.6"/><rect x="552" y="4" width="162" height="56" rx="6"/><rect x="552" y="70" width="162" height="56" rx="6"/><rect x="552" y="136" width="162" height="56" rx="6"/><rect x="552" y="202" width="162" height="56" rx="6"/></g><g font-weight="bold" font-size="11.5"><text x="16" y="31">users</text><text x="16" y="121">clients</text><text x="16" y="205">practice_areas</text><text x="264" y="80">projects</text><text x="562" y="22">budgets</text><text x="562" y="88">payments</text><text x="562" y="154">purchase_orders</text><text x="562" y="220">po_drafts</text></g><text x="16" y="47">role: admin or pm</text><text x="16" y="137">name</text><text x="16" y="221">code (the PP), name</text><text x="16" y="236">id_counters: year, last_seq</text><text x="264" y="100">project_no (YY.PP.NNN, unique)</text><text x="264" y="116">title, status, start, end</text><text x="264" y="132">contract_cents, payment_days</text><text x="264" y="148">legacy_ref (old number, unique)</text><text x="264" y="164">import_id (to undo an import)</text><text x="264" y="180">version, budget_version</text><text x="562" y="38">one row per project and year</text><text x="562" y="52">planned_cents, actual_cents</text><text x="562" y="104">amount, planned date, received</text><text x="562" y="118">invoice no. and date, due, paid</text><text x="562" y="170">number, date, net value</text><text x="562" y="184">once per client and number</text><text x="562" y="236">values read, values confirmed</text><text x="562" y="250">model, prompt version</text></g><g stroke="#53666d" stroke-width="1.2" fill="none"><path d="M156 38H205V96H254"/><path d="M156 128H254"/><path d="M156 215H205V166H254"/><path d="M452 84H502V32H552"/><path d="M452 112H520V98H552"/><path d="M452 150H520V164H552"/><path d="M452 178H502V230H552"/></g><g font-size="10" style="fill:#53666d"><text x="160" y="34">1</text><text x="243" y="92">n</text><text x="160" y="124">1</text><text x="243" y="124">n</text><text x="160" y="211">1</text><text x="243" y="162">n</text><text x="456" y="80">1</text><text x="541" y="28">n</text><text x="456" y="108">1</text><text x="541" y="94">n</text><text x="456" y="146">1</text><text x="541" y="160">n</text><text x="456" y="174">1</text><text x="541" y="226">n</text></g></svg>
+<figcaption>Figure 2. Main tables. <code>id_counters</code> is a table of its own. Others hold the change log, settings, prompt versions and imports.</figcaption></figure>
+<ul>
+<li><b>Project number.</b> YY is the start year when the project is created, PP the practice area, and NNN a running number per year and area. The brief does not define PP. A practice area rarely changes, unlike the project manager, so it suits a permanent number. The counter and the project are saved in the same transaction. In a test, eight parallel writers created 40 projects and got 40 different numbers. The app never changes a number and never gives it to another project, even if an import is undone.</li>
+<li><b>Money</b> is stored in whole cents, because decimal fractions are not exact in binary numbers. A new project's value can be split over the calendar years by months; leftover cents go to the last year.</li>
+<li><b>Payment status is calculated, not stored.</b> An invoice is overdue from the day after its due date until the full amount has been received. After a partial payment, only the rest counts as outstanding.</li>
+<li><b>Purchase orders.</b> A project can have several orders, for example a first order and call-offs. A database rule allows each order number only once per client, whether it comes from a PDF, from Excel or by hand.</li>
+<li><b>Change log.</b> Each entry holds the time, user, field, old value and new value. The app can only add entries, and database triggers refuse to change or delete them. Someone with access to the server's files could remove the triggers, so file access must be limited.</li>
+</ul>
+
+<h2>3. Reading purchase orders</h2>
+<ol>
+<li>The app takes the text out of the PDF and compares it with an image of the page. Words that cannot be seen in the image are removed and reported.</li>
+<li>The chosen reader returns the fields as JSON. The choice is an Ollama model, a server with the OpenAI interface in the network, or fixed search rules without AI.</li>
+<li>The model is told to copy text as printed. Program code turns it into amounts and dates, for example <code>48.500,00 €</code>, <code>1. März 2027</code> or <code>KW 14/2027</code>.</li>
+<li>Each value is checked. It must appear in the PDF, net plus VAT must normally give a printed total, and the payments must add up. The words in front of a value must fit too: a date after "Ihr Angebot vom" is not the order date.</li>
+<li>A person sees the PDF and the values side by side. Each warning must be corrected or ticked off. Corrections and accepted warnings go into the change log.</li>
+</ol>
+<figure><img src="images/review.png" alt="Confirmation screen" style="height:46mm;object-fit:cover;object-position:0 54%"><figcaption>Figure 3. Confirmation screen. The VAT total in the order is wrong, and the app points to it.</figcaption></figure>
+<p>A field counts only if its value matches the answer (capitals are ignored). The whole payment schedule, with all dates and amounts, is one field. "Silent" means wrong without any warning, which is the dangerous kind of error.</p>
+<table><tr><th>Reader</th><th class="n">10 simple orders</th><th class="n">18 difficult orders</th><th class="n">15 exam orders</th><th class="n">Silent errors in the exam</th><th class="n">Needless warnings in the exam</th></tr>
+@ROWS@</table>
+<p>Only the exam orders were new to the reader. The simple orders were written together with the prompt. The checks were improved with the difficult ones, which contain discounts, amended amounts, calendar weeks and US dates: in the first run on them, qwen3:4b had read @BEFORE@ of 162 fields correctly and made @BSILENT@ silent errors. The exam orders were written by a separate AI agent that did not see the prompt or the checks. They were kept apart until the reader was finished, their answers were fixed before the first run, and the reader was not changed afterwards. @OLDREADER@ Reading an exam order took @SECONDS@ on a laptop with 16 GB memory. The longest difficult order failed with both models; the app read it with the search rules instead, and the table counts that result. Both models have the Apache 2.0 licence, which allows commercial use.</p>
+<p><b>The silent errors of qwen3:4b.</b> In the exam, it took a discount period of 14 days for the payment term, added a building name to the client, and took the end date of an optional phase. Each value was printed in the PDF, so the checks found nothing. @PERFECT@ of the 15 orders were completely right. With so few orders, the lead over granite3.3:2b is not proof that qwen3:4b is better.</p>
+<p><b>Attack by hidden text.</b> One order contains white text that tells AI systems to return a false client and 999.999 €. The first version of the app obeyed, although the prompt told it to ignore instructions in the document. A filter for white and very small text was not enough either. The comparison with the page image now finds all tricks in the tests: invisible, covered, tiny and off-page text. Faint grey text that can just be seen still passes, and an instruction in normal text could still mislead a model.</p>
+
+<h2>4. Access and data protection</h2>
+<table><tr><th>Action</th><th>Admin</th><th>Project manager</th></tr>
+<tr><td>See and edit projects, budgets, payments; export to Excel</td><td>All projects</td><td>Own projects only</td></tr>
+<tr><td>Upload and confirm purchase orders</td><td>Yes</td><td>Yes, for own projects</td></tr>
+<tr><td>Change the project manager; import Excel and undo it; full change log</td><td>Yes</td><td>No</td></tr>
+<tr><td>Users, reader settings, prompt versions, practice areas</td><td>Yes</td><td>No</td></tr></table>
+<p>The server checks these rights on every request; hiding a button is not enough. Passwords are hashed with scrypt, five wrong attempts from one computer block a username there for five minutes, and forms carry a secret token against forged requests. Projects, budgets and payments carry a version number: whoever saves an old form gets a message, and nothing is overwritten. Project managers see only their own projects, because amounts are confidential. Project managers cannot remove an issued invoice or change its number, dates or amount. An admin can correct it or cancel it with a reason.</p>
+<p>The app accepts only model addresses on the same machine or in a private network, and it connects to exactly the address it has checked. It asks Ollama whether a model runs in the cloud and refuses such models. Another server in the network could still pass text on, so the company must choose it with care. Every prompt change creates a new version, and each uploaded order records which model and prompt version read it.</p>
+<p><b>Personal data (GDPR).</b> The app stores names of employees and what they changed. Uploaded orders are stored as PDF and as text, including the contact names in them. The command <code>manage.py cleanup</code> deletes rejected orders and import records that are older than 90 days. Confirmed orders are business records with legal retention periods, which the company must set. Because the change log shows the work of individual people, a works council may have a say.</p>
+
+<h2>5. Replacing vtiger and the Excel lists</h2>
+<table><tr><th>vtiger</th><th>Project Register</th></tr>
+<tr><td>Project name, "Related to", assigned user, dates, target budget</td><td>Title, client, project manager, period, contract value (CSV import)</td></tr>
+<tr><td>Status in free words</td><td>Five fixed statuses; unknown words get a note and stay in the notes</td></tr>
+<tr><td>No practice area</td><td>Chosen once for the whole file during import</td></tr>
+<tr><td>Contacts, quotes, tickets, marketing</td><td>Not replaced. These need another tool or stay in vtiger</td></tr></table>
+<p>The import reads all sheets, understands German and English column names, and shows every row before anything is saved. It lists columns, sheets and payments that will not be imported and compares the totals with the file. The synthetic list has 40 projects and 67 payments. Of these projects, 37 can be imported, two of them with a note. Three are refused: one has no client, one has the date 31.02.2026, and one repeats a project number. The import saves everything or nothing. An admin can undo it as long as nobody has worked on its projects and its record has not been cleaned up. Projects that are already in the register are skipped, and differences are reported. The export has four formatted sheets with real numbers, dates, filters and totals, and it follows the filter of the project list.</p>
+
+<h2>6. Tests, cost and risks</h2>
+<p>The software is free. The company needs one computer with about 16 GB of memory and someone who installs updates and checks the backup. @TESTS@. They cover the rules, rights, change log, checks, import, export and translation. Several AI test agents reviewed the app. They found serious errors that the first tests had missed, for example that an old form could undo a payment, and that two PDF pages loaded at once could crash the server. These errors were fixed and got their own tests.</p>
+<table><tr><th>Known limit or risk</th><th>What to do</th></tr>
+<tr><td>All test orders are synthetic and written by AI agents</td><td>Measure on 30 to 50 real orders before relying on the reader</td></tr>
+<tr><td>Scanned orders without text are refused</td><td>Add text recognition on the local machine</td></tr>
+<tr><td>Amounts are net and in euros; a credit note for part of an invoice cannot be recorded</td><td>Extend the payment model if accounting needs it</td></tr>
+<tr><td>The OpenAI interface was tested with Ollama's version of it, not with LM Studio or llama.cpp</td><td>Press "Test saved reader" with the server the company chooses</td></tr>
+<tr><td>One server process; everyone is offline while it restarts</td><td>Enough for this company; PostgreSQL and a job queue for more</td></tr>
+<tr><td>HTTPS, backup and retention periods are not set up by the app</td><td>Follow the README; decide the periods with the tax adviser</td></tr></table>
+</body></html>

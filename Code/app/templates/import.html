@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block title %}{{ _('Excel import') }}, {{ _('Project Register') }}{% endblock %}
+{% block main %}
+<section class="medium"><h1>{{ _('Excel import') }}</h1>
+<p>{{ _('Upload the old project list. You see a check of every row before anything is saved.') }}</p>
+<form method="post" enctype="multipart/form-data" class="card" data-busy="{{ _('Checking the file.') }}">{{ ui.token(csrf) }}
+  <div class="field"><label for="file">{{ _('Excel or CSV file (.xlsx, .csv)') }}</label><input id="file" name="file" type="file" accept=".xlsx,.csv" required>{{ ui.error(errors, 'file') }}</div>
+  <div class="field"><label for="default_area">{{ _('Practice area for rows without one') }}</label><select id="default_area" name="default_area"><option value="">{{ _('Refuse these rows') }}</option>{% for a in areas %}<option value="{{ a.code }}">{{ a.code }} {{ a.name }}</option>{% endfor %}</select><p class="hint">{{ _('A vtiger export has no practice area.') }}</p></div>
+  <button class="primary">{{ _('Check file') }}</button>
+</form>
+{% if imports %}<h2>{{ _('Last imports') }}</h2>
+<div class="table" tabindex="0" role="region" aria-label="{{ _('Last imports') }}"><table>
+  <thead><tr><th scope="col">{{ _('File') }}</th><th scope="col">{{ _('Imported by') }}</th><th scope="col">{{ _('When') }}</th><th scope="col" class="num">{{ _('Projects') }}</th><th scope="col"><span class="visually-hidden">{{ _('Undo') }}</span></th></tr></thead>
+  <tbody>{% for i in imports %}<tr><th scope="row"><a href="/import/{{ i.id }}">{{ i.filename }}</a></th><td>{{ i.full_name }}</td><td class="nowrap">{{ i.created_at|day }} {{ i.created_at[11:16] }}</td><td class="num">{{ i.saved }}</td>
+    <td>{% if i.undone_at %}{{ _('Undone on {}').format(i.undone_at|day) }}{% elif i.present %}<form method="post" action="/import/{{ i.id }}/undo" data-confirm="{{ _('Undo the import of {}? Its {} projects are removed, with their budgets and payments.').format(i.filename, i.present) }}">{{ ui.token(csrf) }}<button class="small">{{ _('Undo import') }}</button></form>{% else %}{{ _('Cannot be undone') }}{% endif %}</td></tr>{% endfor %}</tbody>
+</table></div>
+<p class="hint">{{ _('An import can be undone as long as nobody has changed one of its projects. The project numbers it used are not given out again.') }}</p>{% endif %}
+<h2>{{ _('What the file needs') }}</h2>
+<p>{{ _('One or more sheets with the columns Projektname, Kunde, Bereich, Beginn, Ende and Auftragswert. Projekt-Nr., Projektleiter, Status, Bestell-Nr., Budget 2026, Ist 2026 and Bemerkung are read too. English column names also work.') }}</p>
+<p>{{ _('Other sheets can hold the payments: Projekt-Nr., Beschreibung, Betrag, Geplant am, Rechnungs-Nr., Rechnungsdatum, Fällig am, Bezahlt am, Erhalten (if only a part was paid).') }}</p>
+<p>{{ _('Every project gets a new number. Its old number is kept next to it. Numbers already in the form YY.PP.NNN stay the same.') }}</p></section>
+{% endblock %}
