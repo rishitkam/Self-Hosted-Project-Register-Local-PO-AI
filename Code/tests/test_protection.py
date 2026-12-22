@@ -58,6 +58,8 @@ def test_budget_amount_without_year_is_not_dropped(site):
     ben = site("ben")
     reply = ben.post(f"/projects/{new_project(ben)}/budgets", year="", planned="5.000", actual="", budget_version="1")
     assert reply.status_code == 422 and "amount but no year" in reply.text and "5.000" in reply.text
+    reply = ben.post(f"/projects/{new_project(ben)}/budgets", year="", planned="5000 euros", actual="", budget_version="1")
+    assert reply.status_code == 422 and "5000 euros" in reply.text  # an amount that cannot be read is not dropped either
 
 
 def test_project_manager_cannot_take_back_an_issued_invoice(site):
@@ -480,6 +482,7 @@ def test_search_ignores_capitals_also_for_umlauts(site, term):
     ben = site("ben")
     no = new_project(ben, title="Wärmekonzept")
     assert no in ben.get(f"/projects?q={term}").text
+    assert no in site("admin").get(f"/log?q={term}").text
 
 
 def test_clients_are_not_duplicated_by_capitals(make):

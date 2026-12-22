@@ -371,6 +371,7 @@ def test_search_takes_every_sign_literally(site):
     assert no in ben.get("/projects").text and no in ben.get("/projects?q=test").text
     for text in ("%25", "_", "%5C"):  # %25 is how an address writes a percent sign
         assert no not in ben.get(f"/projects?q={text}").text, text
+        assert no not in site("admin").get(f"/log?q={text}").text, text
 
 
 def test_new_practice_area_cannot_replace_an_old_one(site):

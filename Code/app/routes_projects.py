@@ -6,7 +6,7 @@ from fastapi.responses import Response
 
 from . import orders
 from . import register as reg
-from .db import fold, tx
+from .db import like_pattern, tx
 from .excel_io import export_workbook
 from .formats import fmt_date, parse_money
 from .web import (PAGE_SIZE, NotFound, admin_user, area_choices, client_names, current_user, db, flash, form_data, go,
@@ -43,7 +43,7 @@ def project_filter(request, user):
         f["pm"] = ""  # only admins have this filter; a project manager sees own projects anyway
     where, args = reg.scope(user)
     if f["q"]:
-        like = "%" + fold(f["q"]).replace("\\", "\\\\").replace("%", r"\%").replace("_", r"\_") + "%"
+        like = like_pattern(f["q"])
         where += (r" AND (p.project_no LIKE ? ESCAPE '\' OR fold(p.title) LIKE ? ESCAPE '\' OR fold(c.name) LIKE ? ESCAPE '\'"
                   r" OR fold(p.legacy_ref) LIKE ? ESCAPE '\' OR EXISTS (SELECT 1 FROM purchase_orders o"
                   r" WHERE o.project_id = p.id AND fold(o.number) LIKE ? ESCAPE '\'))")
@@ -190,7 +190,7 @@ def budgets_save(request: Request, project_no: str, form=Depends(form_data), con
     try:
         rows = []
         for year, planned, actual in entered:
-            if not (year.strip() or parse_money(planned) or parse_money(actual)):
+            if not year.strip() and parse_money(planned or "0") == 0 == parse_money(actual or "0"):
                 continue
             if not year.strip():
                 raise reg.RuleError("A budget row has an amount but no year. Enter the year, or clear the amounts.")

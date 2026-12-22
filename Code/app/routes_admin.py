@@ -7,7 +7,7 @@ import time
 from fastapi import APIRouter, Depends, Request
 
 from . import register as reg
-from .db import fold, get_settings, now, tx
+from .db import fold, get_settings, like_pattern, now, tx
 from .excel_io import commit_import, last_imports, plan_import, store_preview, undo_import
 from .extraction.engines import (ENGINES, EngineError, build_engine, check_local, check_model, installed_models,
                                  is_remote, ollama_list)
@@ -314,9 +314,10 @@ def change_log(request: Request, conn=Depends(db), user=Depends(admin_user)):
         # Field names are stored in English, but people search for the name that they see.
         fields = [r[0] for r in conn.execute("SELECT DISTINCT field FROM audit_log")
                   if fold(f["q"]) in fold(translate(r[0], language(request)))]
-        where += (" AND (entity_ref LIKE ? OR old_value LIKE ? OR new_value LIKE ?"
+        where += (r" AND (fold(entity_ref) LIKE ? ESCAPE '\' OR fold(old_value) LIKE ? ESCAPE '\'"
+                  r" OR fold(new_value) LIKE ? ESCAPE '\'"
                   f" OR field IN ({', '.join('?' * len(fields))}))")
-        args += [f"%{f['q']}%"] * 3 + fields
+        args += [like_pattern(f["q"])] * 3 + fields
     if f["who"]:
         where, args = where + " AND username = ?", [*args, f["who"]]
     if f["entity"]:

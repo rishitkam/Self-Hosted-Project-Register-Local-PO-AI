@@ -1,0 +1,15 @@
+# Start: docker compose up --build     Open: http://127.0.0.1:8080
+services:
+  register:
+    build: .
+    image: project-register
+    init: true
+    ports: ["127.0.0.1:8080:8000"]  # only this computer can open it
+    volumes: ["register-data:/data"]
+    environment:
+      TZ: ${TZ:-Asia/Kolkata}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+volumes:
+  register-data:

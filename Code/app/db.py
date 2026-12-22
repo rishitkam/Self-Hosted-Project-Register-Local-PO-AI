@@ -40,6 +40,11 @@ def fold(value) -> str:
     return " ".join(unicodedata.normalize("NFKC", str(value or "")).casefold().split())
 
 
+def like_pattern(value) -> str:
+    """For LIKE ... ESCAPE '\\' on a folded column: finds the text anywhere, and % and _ stand for themselves."""
+    return "%" + fold(value).replace("\\", "\\\\").replace("%", r"\%").replace("_", r"\_") + "%"
+
+
 def now() -> str:
     return datetime.now().isoformat(sep=" ", timespec="seconds")
 
