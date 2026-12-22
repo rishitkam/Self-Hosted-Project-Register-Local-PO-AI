@@ -1,11 +1,17 @@
 <h1 align="center">Self-Hosted Project Register</h1>
 <p align="center"><b>Projects, budgets, invoices and purchase orders in one place, with an AI reader that never leaves your network.</b></p>
 <p align="center">
-<img alt="Python 3.12+" src="https://img.shields.io/badge/Python-3.12+-1d4f5c">
-<img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-SQLite-1d4f5c">
-<img alt="Local AI with Ollama" src="https://img.shields.io/badge/AI-local%20with%20Ollama-c3441b">
-<img alt="481 tests" src="https://img.shields.io/badge/tests-481%20passed-2f7d4f">
-<img alt="English and German" src="https://img.shields.io/badge/UI-English%20%7C%20German-1d4f5c">
+<img alt="Python: 3.12+" src="https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white">
+<img alt="FastAPI: web app" src="https://img.shields.io/badge/FastAPI-web%20app-009688?style=for-the-badge&logo=fastapi&logoColor=white">
+<img alt="SQLite: one file" src="https://img.shields.io/badge/SQLite-one%20file-003B57?style=for-the-badge&logo=sqlite&logoColor=white">
+<img alt="Jinja: templates" src="https://img.shields.io/badge/Jinja-templates-B41717?style=for-the-badge&logo=jinja&logoColor=white">
+<img alt="Ollama: local AI" src="https://img.shields.io/badge/Ollama-local%20AI-000000?style=for-the-badge&logo=ollama&logoColor=white">
+<img alt="Docker: files included" src="https://img.shields.io/badge/Docker-files%20included-2496ED?style=for-the-badge&logo=docker&logoColor=white">
+<br>
+<img alt="tests: 481 passed" src="https://img.shields.io/badge/tests-481%20passed-2EA44F?style=flat-square&logo=pytest&logoColor=white">
+<img alt="exam: 128 of 135 fields" src="https://img.shields.io/badge/exam-128%20of%20135%20fields-E2572B?style=flat-square">
+<img alt="cloud: none" src="https://img.shields.io/badge/cloud-none-6F42C1?style=flat-square">
+<img alt="interface: English | German" src="https://img.shields.io/badge/interface-English%20%7C%20German-F2A900?style=flat-square">
 </p>
 <p align="center"><a href="#quick-start">Quick start</a> · <a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#how-the-ai-reader-works">AI reader</a> · <a href="#hard-cases">Hard cases</a> · <a href="#security">Security</a> · <a href="#results">Results</a> · <a href="Technical_Report.pdf">Report</a> · <a href="Presentation.pdf">Slides</a></p>
 
