@@ -13,7 +13,7 @@
 <img alt="cloud: none" src="https://img.shields.io/badge/cloud-none-6F42C1?style=flat-square">
 <img alt="interface: English | German" src="https://img.shields.io/badge/interface-English%20%7C%20German-F2A900?style=flat-square">
 </p>
-<p align="center"><a href="#quick-start">Quick start</a> · <a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#how-the-ai-reader-works">AI reader</a> · <a href="#hard-cases">Hard cases</a> · <a href="#security">Security</a> · <a href="#results">Results</a> · <a href="Technical_Report.pdf">Report</a> · <a href="Presentation.pdf">Slides</a></p>
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#how-the-ai-reader-works">AI reader</a> · <a href="#protection-against-prompt-injection">Prompt injection</a> · <a href="#hard-cases">Hard cases</a> · <a href="#security">Security</a> · <a href="#results">Results</a> · <a href="Technical_Report.pdf">Report</a> · <a href="Presentation.pdf">Slides</a></p>
 
 ![Overview with late invoices, open amounts and budgets](Code/docs/images/dashboard.png)
 
@@ -32,8 +32,9 @@ Built by Rishit Kamboj for Challenge III of the GIZ AI Innovation Challenge 2027
 | **128 of 135 fields correct** | On 15 exam orders that were never used to improve the reader, with a 4B model on a laptop |
 | **No cloud** | Model addresses outside the private network are refused, and so are Ollama's cloud models |
 | **No blind trust in the AI** | Each value is compared with the PDF, and a person confirms every order |
-| **Attack text is removed** | Text that a person cannot see never reaches the model |
+| **Six layers against prompt injection** | From removing invisible text to the final check by a person |
 | **481 automated tests** | Rights, money, numbers, imports, attacks and the reader |
+| **43 orders measured** | Three readers compared on simple, difficult and unseen orders |
 | **One process, one file** | FastAPI and SQLite. No build step, no JavaScript framework, no database server |
 
 ## Features
@@ -46,6 +47,7 @@ Built by Rishit Kamboj for Challenge III of the GIZ AI Innovation Challenge 2027
 - **Change log** with old and new value, protected by the database
 - **Excel import** with a check of every row and undo, and a formatted **Excel export**
 - **Editable prompt** with versions, and three readers to switch between
+- **Reading continues without AI:** if the model is down, the offline rules read the order and the page says so
 - **English and German** interface
 
 <table>
@@ -172,6 +174,40 @@ flowchart TD
 - **The model is never the last word.** A correct form can hold a wrong value, so the checks work without AI.
 - **Nobody waits.** An order takes about half a minute, and it is read in the background. The queue is stored in the database, so a restart loses no order.
 
+### What the checks look for
+
+| Check | Example |
+|---|---|
+| The value must be in the PDF | An invented order number gets a warning |
+| The amounts must add up | Net plus VAT has to give a printed total, also with 19 % and 7 % in one order |
+| The payments must match | The payment plan has to add up to the contract value |
+| The words in front of a value must fit | A date after "Ihr Angebot vom" (your offer of) is not the order date |
+| Cash discount is not the payment term | "14 Tage 2 % Skonto" does not become 14 days to pay |
+| Dates must make sense | One printed date cannot answer two fields, and `KW 14/2027` (a calendar week) is understood |
+| A second opinion | The offline rules search too. If they find another value, a person should look |
+
+## Protection against prompt injection
+
+A purchase order comes from outside, so its text can try to give the AI orders. No single protection is enough, so there are six:
+
+```mermaid
+flowchart LR
+    A["1. See<br/>remove text a<br/>person cannot see"] --> B["2. Instruct<br/>the order is data,<br/>not a command"]
+    B --> C["3. Limit<br/>the answer must<br/>fit a fixed form"]
+    C --> D["4. Compare<br/>each value must be<br/>in the visible text"]
+    D --> E["5. Confirm<br/>a person sees PDF,<br/>values and warnings"]
+    E --> F["6. Contain<br/>the model has no<br/>tools and no database"]
+```
+
+1. **See what a person sees.** Each page is drawn, and a word that does not stand out from its background is removed. This finds white, transparent, covered, tiny and off-page text with one rule, not a list of tricks. The user sees what was removed.
+2. **Treat the order as data.** The prompt says so. This alone did not stop the attack in the first version, so the app does not depend on it.
+3. **Limit the answer.** The JSON schema leaves no room for other actions, and the code checks the answer again.
+4. **Compare with the PDF.** A value that is not in the visible text gets a warning.
+5. **Let a person decide.** Nothing reaches the register before every warning is corrected or ticked.
+6. **Give the model no power.** It gets text and returns text. It cannot open a file, change the database or send anything.
+
+**What remains:** an instruction in normal, visible text could still mislead a model. The last three layers are there for this case.
+
 ## Hard cases
 
 ### A hidden instruction to the AI
@@ -234,6 +270,8 @@ The server checks the rights at every request. Hiding a link would not be enough
 | Forms sent by another website (CSRF) | Secret token in every form, and strict cookies |
 | Foreign scripts in a page (XSS) | Typed text stays text, and the browser runs only the app's own files (CSP) |
 | Database commands in a text field | SQL and values are always sent separately |
+| A manipulated name server (DNS rebinding) | The request goes to the IP address that was checked. The name is not looked up a second time |
+| A PDF made to block the server | Limits for pages, page size and drawing commands, one PDF at a time |
 | Stolen or guessed passwords | scrypt with a salt, a pause after five wrong attempts, and sign-out ends all sessions |
 | Formulas in the Excel export | A title that starts with `=` stays text |
 | Changes that nobody can explain | Every change is logged. Database triggers refuse to edit or delete an entry |
@@ -251,6 +289,14 @@ Correct fields, measured with `Code/scripts/evaluate_po.py`. All orders are inve
 | **15 exam orders** | **128 of 135** | 122 of 135 | 68 of 135 |
 
 The prompt and the checks were improved with the first two sets, so only the exam shows how the reader does on new orders. Qwen3 read 8 of the 15 exam orders without any mistake. Four of its seven wrong values got a warning and three did not. That is why a person always compares the values with the PDF.
+
+What the work on the checks changed for Qwen3:
+
+| | Before | After |
+|---|---|---|
+| Correct fields, difficult orders | 118 of 162 | **158 of 162** |
+| Correct fields, exam | 124 of 135 | **128 of 135** |
+| Needless warnings, exam | 23 | **5** |
 
 **Known limits:** scans need text recognition first, the register works only in euros, and the reader has not been tested with real orders yet.
 
